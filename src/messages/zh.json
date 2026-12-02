@@ -274,7 +274,7 @@
     "tutorialStep3": "在侧边栏进入「计划任务 / Scheduled」，新建任务并设为每天运行一次；时间建议选在 Garmin 数据同步完成之后（例如北京时间 06:30 之后）。",
     "tutorialStep4": "把下方提示词整段复制到任务的提示词输入框，并将其中的 your.email@gmail.com 替换成你自己的邮箱地址。",
     "tutorialStep5": "先在普通对话里手动运行一次检查邮件与图表；确认无误后启用任务，并留意前几次运行结果，按需微调提示词或运行时间。",
-    "promptTitle": "任务提示词",
+    "promptTitle": "参考提示词",
     "promptCopy": "复制提示词",
     "promptNote": "以下为原文（仅邮箱已脱敏），请整段复制，不要改动报告口径与图表要求。",
     "promptCopyHint": "复制后请务必把 your.email@gmail.com 替换成你自己的邮箱地址，否则邮件会发到错误的地址。"

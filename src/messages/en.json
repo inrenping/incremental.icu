@@ -274,7 +274,7 @@
     "tutorialStep3": "Open Scheduled tasks in the sidebar, create a task that runs once a day, and pick a time after Garmin sync completes (e.g. after 06:30 Asia/Shanghai).",
     "tutorialStep4": "Paste the entire prompt below into the task prompt field, and replace your.email@gmail.com with your own email address.",
     "tutorialStep5": "Run it once manually in a normal chat to check the email and charts. Once it looks right, enable the task and review the first few runs, adjusting the prompt or timing as needed.",
-    "promptTitle": "Task prompt",
+    "promptTitle": "Reference prompt",
     "promptCopy": "Copy prompt",
     "promptNote": "Verbatim text (only the email address is redacted). Copy the whole thing; do not change the report rules or chart requirements.",
     "promptCopyHint": "Remember to replace your.email@gmail.com with your own address after copying, or the email will go to the wrong place."
