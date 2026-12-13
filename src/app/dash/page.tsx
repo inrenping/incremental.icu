@@ -35,6 +35,7 @@ import { SyncRuns } from "@/components/dash/sync-runs";
 import { NoticeBar } from "@/components/dash/notice-bar";
 import { HeartRatePanel } from "@/components/dash/heart-rate-panel";
 import { SleepCombinedPanel } from "@/components/dash/sleep-combined-panel";
+import { HrvPanel } from "@/components/dash/hrv-panel";
 import { Running30dChart } from "@/components/dash/running-30d-chart";
 import { RecentActivities } from "@/components/dash/recent-activities";
 import { HeartRate30dChart } from "@/components/dash/heart-rate-30d-chart";
@@ -506,7 +507,7 @@ export default function DashPage() {
         onValueChange={setActiveTab}
         className="flex flex-col gap-6"
       >
-        <TabsList className="grid h-11 w-full grid-cols-4 sm:h-9">
+        <TabsList className="grid h-11 w-full grid-cols-5 sm:h-9">
           <TabsTrigger value="console" aria-label={t("tabConsole")} className="px-1 sm:px-2">
             <IconRun className="h-4 w-4" />
             <span className={cn("sm:inline", activeTab === "console" ? "inline" : "hidden")}>
@@ -529,6 +530,12 @@ export default function DashPage() {
             <IconHeart className="h-4 w-4" />
             <span className={cn("sm:inline", activeTab === "heart" ? "inline" : "hidden")}>
               {t("tabHeart")}
+            </span>
+          </TabsTrigger>
+          <TabsTrigger value="hrv" aria-label={t("tabHrv")} className="px-1 sm:px-2">
+            <IconActivity className="h-4 w-4" />
+            <span className={cn("sm:inline", activeTab === "hrv" ? "inline" : "hidden")}>
+              {t("tabHrv")}
             </span>
           </TabsTrigger>
         </TabsList>
@@ -837,6 +844,14 @@ export default function DashPage() {
           {masterIsGarmin ? t('garminSyncNotice') : t('garminSyncWarning')}
         </NoticeBar>
         <HeartRatePanel />
+      </TabsContent>
+
+      {/* HRV */}
+      <TabsContent value="hrv" className="flex flex-col gap-6">
+        <NoticeBar variant={masterIsGarmin ? 'info' : 'warning'}>
+          {masterIsGarmin ? t('garminSyncNotice') : t('garminSyncWarning')}
+        </NoticeBar>
+        <HrvPanel />
       </TabsContent>
     </Tabs>
     </div>
