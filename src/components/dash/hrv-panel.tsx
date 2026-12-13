@@ -11,12 +11,10 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-  CardAction,
 } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { CartesianGrid, Line, XAxis, YAxis, Area, AreaChart, ReferenceArea } from 'recharts';
-import { IconRefresh, IconAlertCircle } from '@tabler/icons-react';
+import { IconAlertCircle } from '@tabler/icons-react';
 
 interface HrvDay {
   calendar_date: string;
@@ -59,18 +57,21 @@ function statusLabel(status: string | null): string {
 
 export function HrvPanel({
   month,
+  day,
   className,
 }: {
   month: string;
+  /** 睡眠日历点选的日期（YYYY-MM-DD）；null 时回退显示最近一夜 */
+  day?: string | null;
   className?: string;
 }) {
   const th = useTranslations('HrvPanel');
 
   const [days, setDays] = useState<HrvDay[]>([]);
   const [missingDays, setMissingDays] = useState<string[]>([]);
-  const [syncing, setSyncing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [latest, setLatest] = useState<HrvDay | null>(null);
+  const [detail, setDetail] = useState<HrvDay | null>(null);
   const [readings, setReadings] = useState<HrvReading[]>([]);
   const [detailLoading, setDetailLoading] = useState(false);
 
@@ -115,27 +116,42 @@ export function HrvPanel({
     }
   }, []);
 
-  const handleSync = async () => {
-    setSyncing(true);
-    try {
-      // 一次同步当前选中月份的整月数据（与睡眠面板同一触发模式）
-      await authFetch(`/api/v1/garmin/syncMonthlyHRV?month=${month}`);
-      await fetchMonth(month);
-      if (latest) await fetchLatestReadings(latest.calendar_date);
-    } catch (err) {
-      console.error('Failed to sync HRV data:', err);
-    } finally {
-      setSyncing(false);
-    }
-  };
-
   useEffect(() => {
     fetchMonth(month);
   }, [month, fetchMonth]);
 
+  // 点选某天：拉该日详情；没同步到的日期 detail 为 null → 空态
   useEffect(() => {
+    if (!day) return;
+    let cancelled = false;
+    setDetail(null);
+    setReadings([]);
+    setDetailLoading(true);
+    authFetch(`/api/v1/garmin/getDailyHRV?date_str=${day}`)
+      .then((res) => res.json())
+      .then((json) => {
+        if (cancelled) return;
+        if (json.status === 'success') {
+          setDetail(json.data?.daily ?? null);
+          setReadings(json.data?.readings ?? []);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) console.error('Failed to fetch daily HRV:', err);
+      })
+      .finally(() => {
+        if (!cancelled) setDetailLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [day]);
+
+  // 未点选时：详情卡显示最近一夜，并补拉读数
+  useEffect(() => {
+    if (day) return;
     if (latest) fetchLatestReadings(latest.calendar_date);
-  }, [latest, fetchLatestReadings]);
+  }, [day, latest, fetchLatestReadings]);
 
   const chartData = days.map((d) => ({
     date: dayjs(d.calendar_date).format('MM-DD'),
@@ -172,12 +188,6 @@ export function HrvPanel({
           <CardTitle className="text-base">
             {th('sectionTitle')} · {dayjs(month + '-01').format('YYYY年 M月')}
           </CardTitle>
-          <CardAction>
-            <Button variant="outline" size="sm" onClick={handleSync} disabled={syncing}>
-              <IconRefresh className="h-4 w-4" />
-              {syncing ? th('syncing') : th('syncButton')}
-            </Button>
-          </CardAction>
         </CardHeader>
         <CardContent>
           {days.length === 0 && !loading ? (
@@ -248,52 +258,95 @@ export function HrvPanel({
         </CardContent>
       </Card>
 
-      {/* 最近一夜详情 */}
-      {latest && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Card className="lg:col-span-1">
-            <CardHeader>
-              <CardTitle className="text-base">
-                {th('latestNight')} · {dayjs(latest.calendar_date).format('M月D日')}
-              </CardTitle>
-            </CardHeader>
+      {/* 详情：点选了日历某天 → 显示该日；未点选 → 最近一夜；该日没同步 → 空态 */}
+      {day ? (
+        detailLoading ? (
+          <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
+            …
+          </div>
+        ) : detail ? (
+          <HrvDetailGrid detail={detail} readings={readingsData} chartConfig={chartConfig} th={th} />
+        ) : (
+          <div className="flex h-24 flex-col items-center justify-center gap-1 text-muted-foreground">
+            <IconAlertCircle className="h-6 w-6" />
+            <p className="text-sm">{th('noDayHrv')}</p>
+          </div>
+        )
+      ) : (
+        latest && (
+          <HrvDetailGrid detail={latest} readings={readingsData} chartConfig={chartConfig} th={th} />
+        )
+      )}
+
+      {days.length > 0 && avg != null && (
+        <p className="text-xs text-muted-foreground">
+          {month} · {th('monthAvg', { avg })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** 详情卡 + 读数曲线（详情卡 1 列 / 读数图 2 列） */
+function HrvDetailGrid({
+  detail,
+  readings,
+  chartConfig,
+  th,
+}: {
+  detail: HrvDay;
+  readings: { time: string; hrv_value: number }[];
+  chartConfig: {
+    hrv_value: { label: string; color: string };
+    weekly_avg: { label: string; color: string };
+  };
+  th: ReturnType<typeof useTranslations>;
+}) {
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <Card className="lg:col-span-1">
+        <CardHeader>
+          <CardTitle className="text-base">
+            {th('latestNight')} · {dayjs(detail.calendar_date).format('M月D日')}
+          </CardTitle>
+        </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-baseline gap-2">
                 <span className="text-4xl font-semibold tabular-nums text-primary">
-                  {latest.hrv_value ?? '—'}
+                  {detail.hrv_value ?? '—'}
                 </span>
                 <span className="text-sm text-muted-foreground">{th('msUnit')}</span>
               </div>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                 <div>
                   <dt className="text-muted-foreground">{th('weeklyAvgLabel')}</dt>
-                  <dd className="font-medium tabular-nums">{latest.weekly_avg ?? '—'} ms</dd>
+                  <dd className="font-medium tabular-nums">{detail.weekly_avg ?? '—'} ms</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">{th('peak5Label')}</dt>
-                  <dd className="font-medium tabular-nums">{latest.last_night_5min_high ?? '—'} ms</dd>
+                  <dd className="font-medium tabular-nums">{detail.last_night_5min_high ?? '—'} ms</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">{th('statusLabel')}</dt>
-                  <dd className="font-medium">{statusLabel(latest.status)}</dd>
+                  <dd className="font-medium">{statusLabel(detail.status)}</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">{th('baselineLabel')}</dt>
                   <dd className="font-medium tabular-nums">
-                    {latest.baseline_marker_value != null
-                      ? `${latest.baseline_marker_value} ms`
+                    {detail.baseline_marker_value != null
+                      ? `${detail.baseline_marker_value} ms`
                       : '—'}
                   </dd>
                 </div>
               </dl>
-              {latest.feedback_phrase && latest.feedback_phrase !== 'NONE' && (
-                <p className="text-xs text-muted-foreground">{latest.feedback_phrase}</p>
+              {detail.feedback_phrase && detail.feedback_phrase !== 'NONE' && (
+                <p className="text-xs text-muted-foreground">{detail.feedback_phrase}</p>
               )}
-              {latest.sleep_start_at && latest.sleep_end_at && (
+              {detail.sleep_start_at && detail.sleep_end_at && (
                 <p className="text-xs text-muted-foreground">
                   {th('sleepWindow')}{' '}
-                  {dayjs(latest.sleep_start_at).format('HH:mm')} –{' '}
-                  {dayjs(latest.sleep_end_at).format('HH:mm')}
+                  {dayjs(detail.sleep_start_at).format('HH:mm')} –{' '}
+                  {dayjs(detail.sleep_end_at).format('HH:mm')}
                 </p>
               )}
             </CardContent>
@@ -305,11 +358,7 @@ export function HrvPanel({
               <CardDescription>{th('readingsHint')}</CardDescription>
             </CardHeader>
             <CardContent>
-              {detailLoading ? (
-                <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
-                  …
-                </div>
-              ) : readings.length === 0 ? (
+              {readings.length === 0 ? (
                 <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
                   {th('noReadings')}
                 </div>
@@ -318,7 +367,7 @@ export function HrvPanel({
                   config={chartConfig}
                   className="h-48 w-full"
                 >
-                  <AreaChart data={readingsData} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
+                  <AreaChart data={readings} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
                     <defs>
                       <linearGradient id="hrvReadingsFill" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor={CHART_COLORS.hrv_value} stopOpacity={0.25} />
@@ -354,13 +403,5 @@ export function HrvPanel({
             </CardContent>
           </Card>
         </div>
-      )}
-
-      {days.length > 0 && avg != null && (
-        <p className="text-xs text-muted-foreground">
-          {month} · {th('monthAvg', { avg })}
-        </p>
-      )}
-    </div>
   );
 }
