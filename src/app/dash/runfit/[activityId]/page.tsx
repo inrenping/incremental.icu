@@ -144,15 +144,22 @@ function RouteSvg({
         const { x, y } = markerPos(m.lat, m.lon);
         return (
           <g key={m.lap_index}>
-            <circle cx={x} cy={y} r={11} fill="hsl(var(--primary))" fillOpacity={0.18} />
-            <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="hsl(var(--primary))">
+            <circle cx={x} cy={y} r={11} style={{ fill: 'hsl(var(--primary))', fillOpacity: 0.18 }} />
+            <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={700} style={{ fill: 'hsl(var(--primary))' }}>
               {m.lap_index}
             </text>
           </g>
         );
       })}
       {/* 轨迹折线 */}
-      <path d={pathD} fill="none" stroke="hsl(var(--primary))" strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+      <path
+        d={pathD}
+        fill="none"
+        strokeWidth={3}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        style={{ stroke: 'hsl(var(--primary))' }}
+      />
       {/* 起终点 */}
       {start && (
         <circle cx={markerPos(start[0], start[1]).x} cy={markerPos(start[0], start[1]).y} r={7} fill="#22c55e" stroke="#fff" strokeWidth={2} />
