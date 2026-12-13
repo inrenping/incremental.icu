@@ -7,8 +7,6 @@ import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import {
   IconSearch,
   IconRefresh,
-  IconDownload,
-  IconSend,
 } from '@tabler/icons-react';
 import { useLayout } from "@/hooks/use-layout";
 import { cn } from "@/lib/utils";
@@ -22,14 +20,6 @@ import {
   SelectGroup,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -81,12 +71,6 @@ interface Activity {
   created_at: string;
 }
 
-// Assuming CorosActivity and GarminActivity have similar structures but might differ in fields.
-// For now, let's use a generic object for detailed activity.
-interface DetailedActivity {
-  id?: number;
-  [key: string]: unknown;
-}
 const ActivityListPage = () => {
   const t = useTranslations('ListPage');
   const tc = useTranslations('Common');
@@ -109,12 +93,7 @@ const ActivityListPage = () => {
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
   const [total, setTotal] = useState(0);
-  const [selectedActivityDetail, setSelectedActivityDetail] = useState<DetailedActivity | null>(null);
-  const [loadingActivityDetail, setLoadingActivityDetail] = useState(false);
-  const [pushing, setPushing] = useState(false);
-  const [downloading, setDownloading] = useState(false);
   const [apps, setApps] = useState<AppConfig[]>([]);
-  const [pushResult, setPushResult] = useState<{ success: boolean; result: Record<string, unknown> } | null>(null);
 
   // Keep local state in sync when the URL changes (e.g. the browser back button)
   useEffect(() => {
@@ -292,54 +271,6 @@ const ActivityListPage = () => {
     }
   };
 
-  const handleDownload = async (id: string, platform: string, platformId: string) => {
-    if (downloading) return;
-    setDownloading(true);
-    try {
-      const response = await authFetch(`/api/v1/base/downloadActivity/${id}`);
-      if (!response.ok) throw new Error('Download failed');
-
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.style.display = 'none';
-      a.href = url;
-      const extension = 'fit';
-      a.download = `${platformId}.${extension}`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-    } catch (error) {
-      console.error("Failed to download activity:", error);
-    } finally {
-      setDownloading(false);
-    }
-  };
-
-  const fetchActivityDetails = useCallback(async (activityId: number) => {
-    setLoadingActivityDetail(true);
-    setSelectedActivityDetail(null);
-    try {
-      const queryParams = new URLSearchParams({
-        id: activityId.toString()
-      });
-      const response = await authFetch(
-        `/api/v1/base/getActivity?${queryParams.toString()}`
-      );
-      const result = await response.json();
-      if (result.status === "success") {
-        setSelectedActivityDetail(result.data);
-      } else {
-        console.error("Failed to fetch activity details:", result.detail || "Unknown error");
-      }
-    } catch (error) {
-      console.error("Failed to fetch activity details:", error);
-    } finally {
-      setLoadingActivityDetail(false);
-    }
-  }, []);
-
   const formatDuration = (seconds: number) => {
     if (seconds === null || seconds === undefined) return '--';
     const h = Math.floor(seconds / 3600);
@@ -348,55 +279,6 @@ const ActivityListPage = () => {
     const parts = [m.toString().padStart(2, '0'), s.toString().padStart(2, '0')];
     if (h > 0) parts.unshift(h.toString().padStart(2, '0'));
     return parts.join(':');
-  };
-
-  /**
-   * Push one activity to the target account
-   * @param selectedActivityId activity data id
-   * @param targetConnectId 目标账号 ID
-   * @returns 
-   */
-  const handlePushToPlatform = async (selectedActivityId: number, targetConnectId: number) => {
-    if (pushing) return;
-    setPushResult(null);
-    if (!selectedActivityId) {
-      setPushResult({ success: false, result: { message: "未找到活动 ID，请稍后再试" } });
-      return;
-    }
-    setPushing(true);
-    const pushUrl = `/api/v1/base/uploadActivity2Target/${selectedActivityId}/${targetConnectId}`;
-    try {
-      const response = await authFetch(pushUrl, { method: 'POST' });
-      const result = (await response.json()) as Record<string, unknown>;
-      console.log(JSON.stringify(result));
-      const success = result.status === "SUCCESS" || result.status === "success";
-      setPushResult({ success, result });
-    } catch (error) {
-      console.error("Push failed:", error);
-      setPushResult({ success: false, result: { message: "请求过程中发生错误", error } });
-    } finally {
-      setPushing(false);
-    }
-  };
-
-  const getPushTargets = (currentConnectId: number) => {
-    const pushTargets = apps
-      .filter(app => app.is_active)
-      .map(app => {
-        const platformName = app.source_type + "_" + app.region;
-        const internalPlatform = platformName + "(" + app.account + ")";
-        return { id: app.id, platform: internalPlatform, platformName, account: app.account };
-      })
-      .filter(p => p.id !== currentConnectId);
-
-    // Deduplicate by id (source_type) to avoid showing multiple buttons for the same platform type
-    const seen = new Set();
-    // 返回除当前平台外的其他平台
-    return pushTargets.filter(p => {
-      if (seen.has(p.id)) return false;
-      seen.add(p.id);
-      return true;
-    });
   };
 
   return (
@@ -579,16 +461,7 @@ const ActivityListPage = () => {
               </tr>
             ) : (
               activities.map((act, i) => (
-                <Dialog key={act.activity_id || i} onOpenChange={(open) => {
-                  if (open) {
-                    fetchActivityDetails(act.id);
-                    setPushResult(null); // Clear previous push result when opening dialog
-                  } else {
-                    setSelectedActivityDetail(null); // Clear details when dialog closes
-                    setPushResult(null); // Also clear push result when closing dialog
-                  }
-                }}>
-                  <tr className="hover:bg-muted/30 even:bg-muted/20 transition-colors group">
+                <tr className="hover:bg-muted/30 even:bg-muted/20 transition-colors group">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex items-center gap-2 text-foreground justify-center">
                         <div
@@ -603,11 +476,13 @@ const ActivityListPage = () => {
                       </div>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <DialogTrigger asChild>
-                        <div className="font-medium text-foreground cursor-pointer hover:text-primary hover:underline transition-all" title="查看详情">
-                          {act.activity_name}
-                        </div>
-                      </DialogTrigger>
+                      <div
+                        className="font-medium text-foreground cursor-pointer hover:text-primary hover:underline transition-all"
+                        title="查看详情"
+                        onClick={() => router.push(`/dash/runfit/${act.id}`)}
+                      >
+                        {act.activity_name}
+                      </div>
                     </td>
                     <td className="px-4 py-5 text-muted-foreground whitespace-nowrap">
                       <div className="font-mono">{dayjs(act.start_time_local).format('YYYY-MM-DD HH:mm')}</div>
@@ -628,59 +503,6 @@ const ActivityListPage = () => {
                       {act.elevation_gain} m
                     </td>
                   </tr>
-                  <DialogContent className="sm:max-w-4xl max-h-3xl flex flex-col">
-                    <DialogHeader>
-                      <DialogTitle className="text-xl flex items-center gap-2">
-                        {act.source_type} - {act.activity_name} - {dayjs(act.start_time_local).format('YYYY-MM-DD HH:mm')}
-                      </DialogTitle>
-                      <DialogDescription className="sr-only">
-                        {t('rawDataHint')}
-                      </DialogDescription>
-                    </DialogHeader>
-
-                    {selectedActivityDetail && !loadingActivityDetail && (
-                      <div className="mt-auto px-6 pt-4 pb-2 border-t border-border bg-background">
-                        <div className="flex flex-wrap items-center justify-between gap-4">
-                          <div className="flex items-center gap-2">
-                            {getPushTargets(Number(appSelected)).map((target) => (
-                              <button
-                                key={target.id}
-                                onClick={() => handlePushToPlatform(selectedActivityDetail?.id ?? 0, target.id)}
-                                disabled={pushing}
-                                className="flex flex-col items-center justify-center gap-0.5 px-4 py-2.5 bg-background border border-border text-foreground rounded-md hover:bg-muted disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm min-w-[180px] h-auto"
-                              >
-                                <div className="flex items-center gap-2">
-                                  {pushing ? <IconRefresh size={16} className="animate-spin" /> : <IconSend size={16} className="text-blue-500" />}
-                                  <span className="font-medium text-sm">
-                                    {pushing ? '推送中...' : `手动推送到 ${target.platformName}`}
-                                  </span>
-                                </div>
-                                {!pushing && (
-                                  <span className="text-xs text-muted-foreground">{target.account}</span>
-                                )}
-                              </button>
-                            ))}
-                          </div>
-                          <button
-                            onClick={() => handleDownload(act.id.toString(), act.source_type, act.activity_id)}
-                            disabled={downloading}
-                            className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium text-sm shadow-sm h-10"
-                          >
-                            {downloading ? <IconRefresh size={16} className="animate-spin" /> : <IconDownload size={16} />}
-                            {downloading ? '下载中...' : '下载 FIT 文件'}
-                          </button>
-                        </div>
-                        {pushResult && (
-                          <div className={`mt-4 p-3 rounded-md text-sm font-mono whitespace-pre-wrap break-all ${pushResult.success ? 'bg-green-50 border border-green-200 text-green-800' : 'bg-red-50 border border-red-200 text-red-800'}`}>
-                            {pushResult.success ? '上传成功' : '上传失败'}
-                            <br />
-                            {JSON.stringify(pushResult.result, null, 2)}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </DialogContent>
-                </Dialog>
               ))
             )}
           </tbody>
