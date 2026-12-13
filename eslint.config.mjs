@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 从 maplibre-gl 复制到 public/ 的压缩 worker 文件，不参与 lint
+    "public/maplibre-gl-worker.mjs",
   ]),
 ]);
 
