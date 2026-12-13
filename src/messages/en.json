@@ -548,11 +548,10 @@
     "readingsHint": "~every 5 min; green band is your Garmin baseline (building during onboarding)",
     "noReadings": "No readings this night",
     "latestNight": "Latest night",
-    "syncButton": "Sync this month",
-    "syncing": "Syncing…",
     "noData": "No HRV data this month",
     "missingDays": "{count} day(s) this month not synced yet — hit the button above",
-    "monthAvg": "Monthly avg {avg} ms"
+    "monthAvg": "Monthly avg {avg} ms",
+    "noDayHrv": "No HRV synced for this day"
   },
   "Running30dChart": {
     "distanceLabel": "Distance (km)"

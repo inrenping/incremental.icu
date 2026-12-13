@@ -548,11 +548,10 @@
     "readingsHint": "约每 5 分钟一条，绿色区间为佳明个人基线（onboarding 建立中）",
     "noReadings": "该夜无读数",
     "latestNight": "最近一夜",
-    "syncButton": "同步本月 HRV",
-    "syncing": "同步中…",
     "noData": "该月暂无 HRV 数据",
     "missingDays": "当月还有 {count} 天未同步，点上方按钮补拉",
-    "monthAvg": "月均 {avg} ms"
+    "monthAvg": "月均 {avg} ms",
+    "noDayHrv": "该日 HRV 未同步"
   },
   "Running30dChart": {
     "distanceLabel": "距离 (km)"
