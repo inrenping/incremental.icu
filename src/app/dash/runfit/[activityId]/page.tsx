@@ -294,17 +294,6 @@ export default function RunFitPage() {
       <div className="mb-6">
         <div className="mb-2 text-sm font-medium text-foreground">轨迹</div>
         <RunTrackMap track={track} />
-        <div className="mt-1.5 flex gap-4 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" /> 起点
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" /> 终点
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary/40" /> 每公里
-          </span>
-        </div>
       </div>
 
       {/* 汇总卡片 */}
