@@ -1,12 +1,29 @@
 'use client';
 
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import dayjs from 'dayjs';
 import { useParams, useRouter } from 'next/navigation';
 import { IconArrowLeft, IconDownload, IconRefresh, IconSend } from '@tabler/icons-react';
 import { authFetch } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import type { RunTrackData } from '@/components/dash/run-track-map';
+
+const RunTrackMap = dynamic(
+  () => import('@/components/dash/run-track-map').then((m) => m.RunTrackMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="flex items-center justify-center rounded-lg border border-dashed border-border bg-muted/30 text-sm text-muted-foreground"
+        style={{ minHeight: 220 }}
+      >
+        地图加载中…
+      </div>
+    ),
+  },
+);
 
 interface ActivitySummary {
   id: number;
@@ -42,15 +59,6 @@ interface RunFitData {
   split_count: number;
 }
 
-interface TrackData {
-  activity_id: number;
-  polyline: number[][];
-  start: number[] | null;
-  end: number[] | null;
-  km_markers: { lap_index: number; lat: number; lon: number }[];
-  point_count: number;
-}
-
 interface AppConfig {
   id: number;
   account: string;
@@ -76,101 +84,6 @@ const formatPace = (paceS: number | null | undefined) => {
   return `${m}'${s.toString().padStart(2, '0')}"`;
 };
 
-/** 纯 SVG 轨迹：无底图，坐标直接映射（bounds 自适应，含 padding） */
-function RouteSvg({
-  track,
-}: {
-  track: TrackData | null;
-}) {
-  const points = track?.polyline ?? [];
-  const markers = track?.km_markers ?? [];
-  const { start, end } = track ?? { start: null, end: null };
-
-  const { pathD } = useMemo(() => {
-    if (points.length === 0) return { pathD: '', xs: [] as number[], ys: [] as number[] };
-    const xs = points.map((p) => p[1]);
-    const ys = points.map((p) => p[0]);
-    const padX = (Math.max(...xs) - Math.min(...xs)) * 0.08 || 0.01;
-    const padY = (Math.max(...ys) - Math.min(...ys)) * 0.08 || 0.01;
-    const minX = Math.min(...xs) - padX;
-    const maxX = Math.max(...xs) + padX;
-    const minY = Math.min(...ys) - padY;
-    const maxY = Math.max(...ys) + padY;
-    const W = 640;
-    const H = 420;
-    const scaleX = W / (maxX - minX || 1);
-    const scaleY = H / (maxY - minY || 1);
-    const scale = Math.min(scaleX, scaleY);
-    const offsetX = (W - (maxX - minX) * scale) / 2;
-    const offsetY = (H - (maxY - minY) * scale) / 2;
-    const toX = (lon: number) => offsetX + (lon - minX) * scale;
-    const toY = (lat: number) => offsetY + (maxY - lat) * scale; // 纬度向上
-    const d = points
-      .map((p, i) => `${i === 0 ? 'M' : 'L'}${toX(p[1]).toFixed(1)},${toY(p[0]).toFixed(1)}`)
-      .join(' ');
-    return { pathD: d };
-  }, [points]);
-
-  if (points.length === 0) {
-    return (
-      <div className="flex items-center justify-center rounded-lg border border-dashed border-border bg-muted/30 text-sm text-muted-foreground" style={{ minHeight: 220 }}>
-        {track?.point_count === 0 ? '暂无轨迹数据（解析后生成）' : '轨迹加载中…'}
-      </div>
-    );
-  }
-
-  const markerPos = (lat: number, lon: number) => {
-    // 复用 bounds（与 pathD 同一次 useMemo 内计算，这里按同参数重算，保持简单）
-    const xsAll = points.map((p) => p[1]);
-    const ysAll = points.map((p) => p[0]);
-    const padX = (Math.max(...xsAll) - Math.min(...xsAll)) * 0.08 || 0.01;
-    const padY = (Math.max(...ysAll) - Math.min(...ysAll)) * 0.08 || 0.01;
-    const minX = Math.min(...xsAll) - padX;
-    const maxX = Math.max(...xsAll) + padX;
-    const minY = Math.min(...ysAll) - padY;
-    const maxY = Math.max(...ysAll) + padY;
-    const W = 640;
-    const H = 420;
-    const scale = Math.min(W / (maxX - minX || 1), H / (maxY - minY || 1));
-    const offsetX = (W - (maxX - minX) * scale) / 2;
-    const offsetY = (H - (maxY - minY) * scale) / 2;
-    return { x: offsetX + (lon - minX) * scale, y: offsetY + (maxY - lat) * scale };
-  };
-
-  return (
-    <svg viewBox="0 0 640 420" className="w-full h-auto" style={{ background: 'hsl(var(--muted))', borderRadius: 12 }}>
-      {/* 每公里 marker */}
-      {markers.map((m) => {
-        const { x, y } = markerPos(m.lat, m.lon);
-        return (
-          <g key={m.lap_index}>
-            <circle cx={x} cy={y} r={11} style={{ fill: 'hsl(var(--primary))', fillOpacity: 0.18 }} />
-            <text x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={700} style={{ fill: 'hsl(var(--primary))' }}>
-              {m.lap_index}
-            </text>
-          </g>
-        );
-      })}
-      {/* 轨迹折线 */}
-      <path
-        d={pathD}
-        fill="none"
-        strokeWidth={3}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        style={{ stroke: 'hsl(var(--primary))' }}
-      />
-      {/* 起终点 */}
-      {start && (
-        <circle cx={markerPos(start[0], start[1]).x} cy={markerPos(start[0], start[1]).y} r={7} fill="#22c55e" stroke="#fff" strokeWidth={2} />
-      )}
-      {end && (
-        <circle cx={markerPos(end[0], end[1]).x} cy={markerPos(end[0], end[1]).y} r={7} fill="#ef4444" stroke="#fff" strokeWidth={2} />
-      )}
-    </svg>
-  );
-}
-
 export default function RunFitPage() {
   const params = useParams();
   const router = useRouter();
@@ -178,7 +91,7 @@ export default function RunFitPage() {
 
   const [activity, setActivity] = useState<ActivitySummary | null>(null);
   const [runFit, setRunFit] = useState<RunFitData | null>(null);
-  const [track, setTrack] = useState<TrackData | null>(null);
+  const [track, setTrack] = useState<RunTrackData | null>(null);
   const [loading, setLoading] = useState(true);
   const [parsing, setParsing] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -214,7 +127,7 @@ export default function RunFitPage() {
       const result = await res.json();
       // getRunFitTrack 同样返回裸数据
       if (result && (Array.isArray(result.polyline) || result.point_count === 0)) {
-        setTrack(result as TrackData);
+        setTrack(result as RunTrackData);
       } else {
         setTrack(null);
       }
@@ -397,7 +310,7 @@ export default function RunFitPage() {
       {/* 轨迹 */}
       <div className="mb-6">
         <div className="mb-2 text-sm font-medium text-foreground">轨迹</div>
-        <RouteSvg track={track} />
+        <RunTrackMap track={track} />
         <div className="mt-1.5 flex gap-4 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" /> 起点

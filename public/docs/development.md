@@ -91,6 +91,7 @@ npm run dev
 | `NEXT_PUBLIC_KEY` | 与后端共享的密钥 |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` | Clerk 认证 |
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` / `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | Clerk 登录/注册路由（`/sign-in`、`/sign-up`） |
+| `NEXT_PUBLIC_MAPTILER_KEY` | MapTiler API Key（runfit 轨迹地图底图） |
 | `GOOGLE_*` / `GITHUB_*` | 第三方登录（在 Clerk 后台配置的部分可不填） |
 
 开发环境下 `next.config.ts` 会把 `/api/v1/*` 重写到 `NEXT_PUBLIC_BACKEND_URL`，方便直连本地或远端后端；生产环境由 `vercel.json` 的 rewrite 把 `/api/*` 转发到后端域名。
