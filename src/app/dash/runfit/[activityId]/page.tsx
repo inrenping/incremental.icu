@@ -292,7 +292,6 @@ export default function RunFitPage() {
 
       {/* 轨迹 */}
       <div className="mb-6">
-        <div className="mb-2 text-sm font-medium text-foreground">轨迹</div>
         <RunTrackMap track={track} />
       </div>
 
@@ -315,10 +314,6 @@ export default function RunFitPage() {
 
       {/* 分段表 */}
       <div>
-        <div className="mb-2 flex items-center justify-between">
-          <div className="text-sm font-medium text-foreground">分段详情</div>
-          {!hasSplits && <span className="text-xs text-muted-foreground">{activity?.sport_type_raw && !isRunningSport(activity.sport_type_raw) ? '非跑步类活动不支持解析' : ''}</span>}
-        </div>
         {!hasSplits ? (
           <div className="rounded-lg border border-dashed border-border bg-muted/30 p-6 text-center text-sm text-muted-foreground">
             {activity?.sport_type_raw && !isRunningSport(activity.sport_type_raw)
