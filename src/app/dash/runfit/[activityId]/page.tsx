@@ -8,6 +8,15 @@ import { IconArrowLeft, IconDownload, IconRefresh, IconSend } from '@tabler/icon
 import { authFetch } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { useLayout } from '@/hooks/use-layout';
+import { cn } from '@/lib/utils';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import type { RunTrackData } from '@/components/dash/run-track-map';
 
 const RunTrackMap = dynamic(
@@ -88,6 +97,7 @@ export default function RunFitPage() {
   const params = useParams();
   const router = useRouter();
   const activityId = Number(params.activityId);
+  const { layout } = useLayout();
 
   const [activity, setActivity] = useState<ActivitySummary | null>(null);
   const [runFit, setRunFit] = useState<RunFitData | null>(null);
@@ -238,7 +248,7 @@ export default function RunFitPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-6">
+    <div className={cn("mx-auto w-full p-6", layout === "fixed" ? "max-w-7xl" : "max-w-none")}>
       {/* 头部 */}
       <div className="mb-4 flex items-center gap-3">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
@@ -284,9 +294,16 @@ export default function RunFitPage() {
           </Button>
         ))}
         {pushResult && (
-          <span className={`text-xs ${pushResult.success ? 'text-green-600' : 'text-red-600'}`}>
-            {pushResult.msg}
-          </span>
+          <Dialog open onOpenChange={(open) => { if (!open) setPushResult(null); }}>
+            <DialogContent className="sm:max-w-[400px]">
+              <DialogHeader>
+                <DialogTitle className={pushResult.success ? 'text-green-600' : 'text-red-600'}>
+                  {pushResult.success ? '推送成功' : '推送失败'}
+                </DialogTitle>
+                <DialogDescription>{pushResult.msg}</DialogDescription>
+              </DialogHeader>
+            </DialogContent>
+          </Dialog>
         )}
       </div>
 
