@@ -182,8 +182,7 @@
     "listLoadFailed": "Failed to load recent activities",
     "noActivityData": "No activities yet",
     "garminSyncNotice": "Sleep and heart-rate data are synced from your Garmin account; they display normally when your primary account is Garmin.",
-    "garminSyncWarning": "Sleep and heart-rate data can only be synced when your primary account is a Garmin account. Set your Garmin account as the primary account to view this page.",
-    "tabHrv": "HRV"
+    "garminSyncWarning": "Sleep and heart-rate data can only be synced when your primary account is a Garmin account. Set your Garmin account as the primary account to view this page."
   },
   "ListPage": {
     "loadingActivity": "Loading activity data...",
@@ -537,6 +536,7 @@
     "noData": "Resting and max heart rate trends"
   },
   "HrvPanel": {
+    "sectionTitle": "HRV monthly trend",
     "lastNightLabel": "Last night HRV",
     "weeklyAvgLabel": "7-day avg",
     "peak5Label": "5-min peak",
@@ -550,11 +550,8 @@
     "latestNight": "Latest night",
     "syncButton": "Sync this month",
     "syncing": "Syncing…",
-    "prevMonth": "Previous month",
-    "nextMonth": "Next month",
     "noData": "No HRV data this month",
     "missingDays": "{count} day(s) this month not synced yet — hit the button above",
-    "daysRecorded": "{count} day(s) recorded this month",
     "monthAvg": "Monthly avg {avg} ms"
   },
   "Running30dChart": {

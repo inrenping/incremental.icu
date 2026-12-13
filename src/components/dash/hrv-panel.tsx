@@ -16,7 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { CartesianGrid, Line, XAxis, YAxis, Area, AreaChart, ReferenceArea } from 'recharts';
-import { IconChevronLeft, IconChevronRight, IconRefresh, IconAlertCircle } from '@tabler/icons-react';
+import { IconRefresh, IconAlertCircle } from '@tabler/icons-react';
 
 interface HrvDay {
   calendar_date: string;
@@ -57,11 +57,15 @@ function statusLabel(status: string | null): string {
   return map[status] ?? status;
 }
 
-export function HrvPanel({ className }: { className?: string }) {
-  const t = useTranslations('DashPage');
+export function HrvPanel({
+  month,
+  className,
+}: {
+  month: string;
+  className?: string;
+}) {
   const th = useTranslations('HrvPanel');
 
-  const [monthStr, setMonthStr] = useState(dayjs().format('YYYY-MM'));
   const [days, setDays] = useState<HrvDay[]>([]);
   const [missingDays, setMissingDays] = useState<string[]>([]);
   const [syncing, setSyncing] = useState(false);
@@ -70,25 +74,30 @@ export function HrvPanel({ className }: { className?: string }) {
   const [readings, setReadings] = useState<HrvReading[]>([]);
   const [detailLoading, setDetailLoading] = useState(false);
 
-  const fetchMonth = useCallback(async (month: string) => {
-    setLoading(true);
-    try {
-      const res = await authFetch(`/api/v1/garmin/getMonthlyHRV?month=${month}`);
-      const json = await res.json();
-      if (json.status === 'success') {
-        setDays(json.data ?? []);
-        setMissingDays(json.missing_days ?? []);
-        // 趋势图里挑最近有数据的一天做详情卡
-        const last = (json.data ?? []).find((d: HrvDay) => d.hrv_value != null) ?? null;
-        setLatest(last);
+  const fetchMonth = useCallback(
+    async (m: string) => {
+      setLoading(true);
+      try {
+        const res = await authFetch(`/api/v1/garmin/getMonthlyHRV?month=${m}`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          setDays(json.data ?? []);
+          setMissingDays(json.missing_days ?? []);
+          // 趋势图里挑最近有数据的一天做详情卡（正序返回 → 取最后一个）
+          setLatest(
+            (json.data ?? []).filter((d: HrvDay) => d.hrv_value != null).pop() ??
+              null,
+          );
+        }
+      } catch (err) {
+        console.error('Failed to fetch monthly HRV data:', err);
+        setDays([]);
+      } finally {
+        setLoading(false);
       }
-    } catch (err) {
-      console.error('Failed to fetch monthly HRV data:', err);
-      setDays([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [],
+  );
 
   const fetchLatestReadings = useCallback(async (dateStr: string) => {
     setDetailLoading(true);
@@ -110,8 +119,8 @@ export function HrvPanel({ className }: { className?: string }) {
     setSyncing(true);
     try {
       // 一次同步当前选中月份的整月数据（与睡眠面板同一触发模式）
-      await authFetch(`/api/v1/garmin/syncMonthlyHRV?month=${monthStr}`);
-      await fetchMonth(monthStr);
+      await authFetch(`/api/v1/garmin/syncMonthlyHRV?month=${month}`);
+      await fetchMonth(month);
       if (latest) await fetchLatestReadings(latest.calendar_date);
     } catch (err) {
       console.error('Failed to sync HRV data:', err);
@@ -121,8 +130,8 @@ export function HrvPanel({ className }: { className?: string }) {
   };
 
   useEffect(() => {
-    fetchMonth(monthStr);
-  }, [monthStr, fetchMonth]);
+    fetchMonth(month);
+  }, [month, fetchMonth]);
 
   useEffect(() => {
     if (latest) fetchLatestReadings(latest.calendar_date);
@@ -159,35 +168,16 @@ export function HrvPanel({ className }: { className?: string }) {
     <div className={cn('space-y-6 w-full', className)}>
       {/* 月度趋势 */}
       <Card>
-        <CardHeader className="has-[[data-slot=card-action]]:grid-cols-[auto_1fr_auto]">
-          <div className="col-start-1 row-start-1 flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setMonthStr(dayjs(monthStr + '-01').subtract(1, 'month').format('YYYY-MM'))}
-              aria-label={th('prevMonth')}
-            >
-              <IconChevronLeft className="h-4 w-4" />
-            </Button>
-            <CardTitle className="text-base">{dayjs(monthStr + '-01').format('YYYY年 M月')} · {t('tabHrv')}</CardTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setMonthStr(dayjs(monthStr + '-01').add(1, 'month').format('YYYY-MM'))}
-              aria-label={th('nextMonth')}
-            >
-              <IconChevronRight className="h-4 w-4" />
-            </Button>
-          </div>
+        <CardHeader>
+          <CardTitle className="text-base">
+            {th('sectionTitle')} · {dayjs(month + '-01').format('YYYY年 M月')}
+          </CardTitle>
           <CardAction>
             <Button variant="outline" size="sm" onClick={handleSync} disabled={syncing}>
               <IconRefresh className="h-4 w-4" />
               {syncing ? th('syncing') : th('syncButton')}
             </Button>
           </CardAction>
-          <CardDescription>
-            {loading ? '…' : th('daysRecorded', { count: days.length })}
-          </CardDescription>
         </CardHeader>
         <CardContent>
           {days.length === 0 && !loading ? (
@@ -368,7 +358,7 @@ export function HrvPanel({ className }: { className?: string }) {
 
       {days.length > 0 && avg != null && (
         <p className="text-xs text-muted-foreground">
-          {monthStr} · {th('monthAvg', { avg })}
+          {month} · {th('monthAvg', { avg })}
         </p>
       )}
     </div>
