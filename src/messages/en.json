@@ -182,7 +182,8 @@
     "listLoadFailed": "Failed to load recent activities",
     "noActivityData": "No activities yet",
     "garminSyncNotice": "Sleep and heart-rate data are synced from your Garmin account; they display normally when your primary account is Garmin.",
-    "garminSyncWarning": "Sleep and heart-rate data can only be synced when your primary account is a Garmin account. Set your Garmin account as the primary account to view this page."
+    "garminSyncWarning": "Sleep and heart-rate data can only be synced when your primary account is a Garmin account. Set your Garmin account as the primary account to view this page.",
+    "tabHrv": "HRV"
   },
   "ListPage": {
     "loadingActivity": "Loading activity data...",
@@ -534,6 +535,27 @@
     "maxLabel": "Max HR",
     "summary": "Avg resting {resting} · avg max {max} (bpm, {days} days with data)",
     "noData": "Resting and max heart rate trends"
+  },
+  "HrvPanel": {
+    "lastNightLabel": "Last night HRV",
+    "weeklyAvgLabel": "7-day avg",
+    "peak5Label": "5-min peak",
+    "statusLabel": "Status",
+    "baselineLabel": "Baseline",
+    "msUnit": "ms",
+    "sleepWindow": "Sleep window",
+    "readingsTitle": "Nightly readings",
+    "readingsHint": "~every 5 min; green band is your Garmin baseline (building during onboarding)",
+    "noReadings": "No readings this night",
+    "latestNight": "Latest night",
+    "syncButton": "Sync this month",
+    "syncing": "Syncing…",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "noData": "No HRV data this month",
+    "missingDays": "{count} day(s) this month not synced yet — hit the button above",
+    "daysRecorded": "{count} day(s) recorded this month",
+    "monthAvg": "Monthly avg {avg} ms"
   },
   "Running30dChart": {
     "distanceLabel": "Distance (km)"
