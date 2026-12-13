@@ -193,7 +193,8 @@ export default function RunFitPage() {
     try {
       const res = await authFetch(`/api/v1/base/getRunFit/${activityId}`);
       const result = await res.json();
-      if (result.status === 'success') setRunFit(result as RunFitData);
+      // getRunFit 返回裸数据（无 status 包装），直接按 splits 数组判断
+      if (Array.isArray(result.splits)) setRunFit(result as RunFitData);
       else setRunFit({ activity_id: activityId, splits: [], split_count: 0 });
     } catch {
       setRunFit({ activity_id: activityId, splits: [], split_count: 0 });
@@ -204,8 +205,12 @@ export default function RunFitPage() {
     try {
       const res = await authFetch(`/api/v1/base/getRunFitTrack/${activityId}`);
       const result = await res.json();
-      if (result.status === 'success') setTrack(result as TrackData);
-      else setTrack(null);
+      // getRunFitTrack 同样返回裸数据
+      if (result && (Array.isArray(result.polyline) || result.point_count === 0)) {
+        setTrack(result as TrackData);
+      } else {
+        setTrack(null);
+      }
     } catch {
       setTrack(null);
     }
