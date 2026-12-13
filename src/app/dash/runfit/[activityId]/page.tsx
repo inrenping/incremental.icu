@@ -238,7 +238,7 @@ export default function RunFitPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6">
+    <div className="mx-auto w-full max-w-5xl px-4 py-6">
       {/* 头部 */}
       <div className="mb-4 flex items-center gap-3">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
@@ -252,23 +252,6 @@ export default function RunFitPage() {
             {activity ? `${activity.source_type} · ${dayjs(activity.start_time_local).format('YYYY-MM-DD HH:mm')}` : ''}
           </p>
         </div>
-      </div>
-
-      {/* 汇总卡片 */}
-      <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {[
-          { label: '距离', value: activity?.distance_meters != null ? `${(activity.distance_meters / 1000).toFixed(2)} km` : '--' },
-          { label: '运动时间', value: formatDuration(activity?.moving_duration_seconds ?? activity?.duration_seconds) },
-          { label: '平均配速', value: formatPace(avgPaceS) },
-          { label: '平均心率', value: activity?.average_hr ? `${activity.average_hr} bpm` : '--' },
-          { label: '累计上升', value: activity?.elevation_gain != null ? `${activity.elevation_gain} m` : '--' },
-          { label: '卡路里', value: activity?.calories != null ? `${activity.calories} kcal` : '--' },
-        ].map((card) => (
-          <div key={card.label} className="rounded-lg border border-border bg-card p-3">
-            <div className="text-xs text-muted-foreground">{card.label}</div>
-            <div className="mt-1 font-mono text-lg font-semibold text-foreground">{card.value}</div>
-          </div>
-        ))}
       </div>
 
       {/* 操作区 */}
@@ -322,6 +305,23 @@ export default function RunFitPage() {
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-primary/40" /> 每公里
           </span>
         </div>
+      </div>
+
+      {/* 汇总卡片 */}
+      <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {[
+          { label: '距离', value: activity?.distance_meters != null ? `${(activity.distance_meters / 1000).toFixed(2)} km` : '--' },
+          { label: '运动时间', value: formatDuration(activity?.moving_duration_seconds ?? activity?.duration_seconds) },
+          { label: '平均配速', value: formatPace(avgPaceS) },
+          { label: '平均心率', value: activity?.average_hr ? `${activity.average_hr} bpm` : '--' },
+          { label: '累计上升', value: activity?.elevation_gain != null ? `${activity.elevation_gain} m` : '--' },
+          { label: '卡路里', value: activity?.calories != null ? `${activity.calories} kcal` : '--' },
+        ].map((card) => (
+          <div key={card.label} className="rounded-lg border border-border bg-card p-3">
+            <div className="text-xs text-muted-foreground">{card.label}</div>
+            <div className="mt-1 font-mono text-lg font-semibold text-foreground">{card.value}</div>
+          </div>
+        ))}
       </div>
 
       {/* 分段表 */}
