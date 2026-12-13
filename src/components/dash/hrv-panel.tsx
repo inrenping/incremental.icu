@@ -261,6 +261,7 @@ export function HrvPanel({
                   stroke={CHART_COLORS.weekly_avg}
                   strokeWidth={1.5}
                   strokeDasharray="6 4"
+                  connectNulls={false}
                   dot={false}
                 />
                 <Line
@@ -268,7 +269,9 @@ export function HrvPanel({
                   dataKey="hrv_value"
                   stroke={CHART_COLORS.hrv_value}
                   strokeWidth={2}
+                  connectNulls={false}
                   dot={({ cx, cy, payload }) => {
+                    if (payload.hrv_value == null) return null;
                     const color = statusColor(payload.status as string | null);
                     return (
                       <circle
