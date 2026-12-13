@@ -52,6 +52,9 @@ export function RunTrackMap({ track }: RunTrackMapProps) {
     if (!key || !hasPoints || !polyline || !containerRef.current) return;
 
     const dark = resolvedTheme === 'dark';
+    // Next 16 + Turbopack 打包后 import.meta.url 非 http(s)，maplibre 默认 worker URL 解析为空
+    // 导致 new Worker('') 抓到页面 HTML（MIME text/html）。改为指向 public/ 下的 worker 文件。
+    maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs');
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: mapStyleUrl(key, dark),
