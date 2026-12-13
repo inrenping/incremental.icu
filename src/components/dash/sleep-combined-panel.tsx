@@ -38,6 +38,7 @@ import {
   useWeekdayLabels,
   polar,
 } from './sleep-shared';
+import { HrvPanel } from './hrv-panel';
 
 // ==================== 月视图：当月睡眠报告（时钟环形） ====================
 
@@ -1027,6 +1028,9 @@ export function SleepCombinedPanel({ className }: { className?: string }) {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* HRV：与睡眠共用月份导航，睡眠面板下方展示 */}
+      <HrvPanel month={monthStr} />
     </div>
   );
 }

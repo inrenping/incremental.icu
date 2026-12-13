@@ -182,8 +182,7 @@
     "listLoadFailed": "最近记录加载失败",
     "noActivityData": "暂无运动记录",
     "garminSyncNotice": "睡眠与心率数据由 Garmin（佳明）账号同步提供，主账号为 Garmin 时可正常获取与展示。",
-    "garminSyncWarning": "睡眠与心率数据仅支持主账号为 Garmin（佳明）账号时同步。请将 Garmin 账号设为「主账号」后再查看本页数据。",
-    "tabHrv": "HRV"
+    "garminSyncWarning": "睡眠与心率数据仅支持主账号为 Garmin（佳明）账号时同步。请将 Garmin 账号设为「主账号」后再查看本页数据。"
   },
   "ListPage": {
     "loadingActivity": "正在加载运动数据...",
@@ -537,6 +536,7 @@
     "noData": "静息心率与最大心率趋势"
   },
   "HrvPanel": {
+    "sectionTitle": "HRV 月度趋势",
     "lastNightLabel": "当夜 HRV",
     "weeklyAvgLabel": "7 天均值",
     "peak5Label": "5 分钟峰值",
@@ -550,11 +550,8 @@
     "latestNight": "最近一夜",
     "syncButton": "同步本月 HRV",
     "syncing": "同步中…",
-    "prevMonth": "上一月",
-    "nextMonth": "下一月",
     "noData": "该月暂无 HRV 数据",
     "missingDays": "当月还有 {count} 天未同步，点上方按钮补拉",
-    "daysRecorded": "本月已记录 {count} 天",
     "monthAvg": "月均 {avg} ms"
   },
   "Running30dChart": {
