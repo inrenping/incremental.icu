@@ -8,6 +8,7 @@ const isPublicRoute = createRouteMatcher([
   "/api/v1(.*)",
   "/heart(.*)",
   "/doc(.*)",
+  "/preview(.*)",
   "/",
 ]);
 

@@ -38,6 +38,7 @@ import {
   useWeekdayLabels,
   polar,
 } from './sleep-shared';
+import { HrvPanel } from './hrv-panel';
 
 // ==================== 月视图：当月睡眠报告（时钟环形） ====================
 
@@ -809,6 +810,9 @@ export function SleepCombinedPanel({ className }: { className?: string }) {
   const [dialogLevels, setDialogLevels] = useState<SleepLevel[]>([]);
   const [dialogNaps, setDialogNaps] = useState<SleepNap[]>([]);
   const [dialogLoading, setDialogLoading] = useState(false);
+  // 下方的 HRV 区块联动：点选某天时显示该日 HRV；同步后 bump key 重拉
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [hrvKey, setHrvKey] = useState(0);
 
   const fetchMonth = useCallback(async (m: string) => {
     try {
@@ -830,6 +834,8 @@ export function SleepCombinedPanel({ className }: { className?: string }) {
     setDialogLevels([]);
     setDialogNaps([]);
     setDialogOpen(true);
+    // 联动下方 HRV 区块
+    setSelectedDate(d);
     setDialogLoading(true);
     try {
       const res = await authFetch(`/api/v1/garmin/getDailySleep?date_str=${d}`);
@@ -849,9 +855,12 @@ export function SleepCombinedPanel({ className }: { className?: string }) {
   const handleSync = async () => {
     setSyncing(true);
     try {
-      // 一次同步当前选中月份的整月数据
+      // 一次同步当前选中月份的整月数据（后端逐日保存时已顺带拉同一天 HRV）
       await authFetch(`/api/v1/garmin/syncMonthlySleep?month=${monthStr}`);
       await fetchMonth(monthStr);
+      // HRV 数据随睡眠同步完成，重挂下方区块刷新
+      setSelectedDate(null);
+      setHrvKey((k) => k + 1);
     } catch (err) {
       console.error('Failed to sync sleep data:', err);
     } finally {
@@ -1027,6 +1036,9 @@ export function SleepCombinedPanel({ className }: { className?: string }) {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* HRV：与睡眠共用月份导航；点选日历某天时下方联动显示该日 HRV */}
+      <HrvPanel key={hrvKey} month={monthStr} day={selectedDate} />
     </div>
   );
 }

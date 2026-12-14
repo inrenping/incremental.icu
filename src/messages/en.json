@@ -4,6 +4,7 @@
     "hello": "Keep Your Data In Sync Across All Platforms.",
     "description": "Keep Garmin (Global & China), Coros and Suunto data platforms in sync.",
     "getStarted": "Get Started on incremental.icu",
+    "previewDemo": "Preview Data",
     "card1Title": "One-Click Sync",
     "card1Desc": "Pull the latest records, diff them and sync incrementally — pick any source and target across Garmin, Coros and Suunto.",
     "card2Title": "Automatic Updates",
@@ -534,6 +535,24 @@
     "maxLabel": "Max HR",
     "summary": "Avg resting {resting} · avg max {max} (bpm, {days} days with data)",
     "noData": "Resting and max heart rate trends"
+  },
+  "HrvPanel": {
+    "sectionTitle": "HRV monthly trend",
+    "lastNightLabel": "Last night HRV",
+    "weeklyAvgLabel": "7-day avg",
+    "peak5Label": "5-min peak",
+    "statusLabel": "Status",
+    "baselineLabel": "Baseline",
+    "msUnit": "ms",
+    "sleepWindow": "Sleep window",
+    "readingsTitle": "Nightly readings",
+    "readingsHint": "~every 5 min; green band is your Garmin baseline (building during onboarding)",
+    "noReadings": "No readings this night",
+    "latestNight": "Latest night",
+    "noData": "No HRV data this month",
+    "missingDays": "{count} day(s) this month not synced yet — hit the button above",
+    "monthAvg": "Monthly avg {avg} ms",
+    "noDayHrv": "No HRV synced for this day"
   },
   "Running30dChart": {
     "distanceLabel": "Distance (km)"

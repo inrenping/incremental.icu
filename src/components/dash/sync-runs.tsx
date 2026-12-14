@@ -49,6 +49,8 @@ interface SyncRunItem {
 
 interface SyncRunsProps {
   limit?: number;
+  /** 内部链接前缀，默认 /dash；预览页传 /preview/dash */
+  basePath?: string;
 }
 
 // 只保留配色，标签走 SyncRuns 命名空间
@@ -96,7 +98,7 @@ function formatDistance(meters: number | null): string {
     : `${Math.round(meters)} 米`;
 }
 
-export function SyncRuns({ limit = 10 }: SyncRunsProps) {
+export function SyncRuns({ limit = 10, basePath = "/dash" }: SyncRunsProps) {
   const t = useTranslations("DashPage");
   const tRuns = useTranslations("SyncRuns");
   const [runs, setRuns] = useState<SyncRun[]>([]);
@@ -172,7 +174,7 @@ export function SyncRuns({ limit = 10 }: SyncRunsProps) {
           </div>
           <div className="flex items-center gap-3">
             <Link
-              href="/dash/sync-history"
+              href={`${basePath}/sync-history`}
               className="flex items-center gap-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {t("viewMore")}

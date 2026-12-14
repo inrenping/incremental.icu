@@ -4,6 +4,7 @@
     "hello": "保持你各个平台的数据同步",
     "description": "incremental.icu 是一个专注于跨平台同步运动数据的网页应用。它是完全免费开源的，通过各平台官方开放的接口实现跨平台的数据同步，目前已经支持佳明、高驰和颂拓三个品牌。",
     "getStarted": "开始使用",
+    "previewDemo": "数据预览",
     "card1Title": "一键同步",
     "card1Desc": "一键拉取最新数据比对后差量同步，佳明、高驰、颂拓之间任意指定源平台与目标平台。",
     "card2Title": "定时任务",
@@ -534,6 +535,24 @@
     "maxLabel": "最大心率",
     "summary": "静息均值 {resting} · 最大均值 {max}（bpm，{days} 天有数据）",
     "noData": "静息心率与最大心率趋势"
+  },
+  "HrvPanel": {
+    "sectionTitle": "HRV 月度趋势",
+    "lastNightLabel": "当夜 HRV",
+    "weeklyAvgLabel": "7 天均值",
+    "peak5Label": "5 分钟峰值",
+    "statusLabel": "状态",
+    "baselineLabel": "基线",
+    "msUnit": "ms",
+    "sleepWindow": "睡眠窗口",
+    "readingsTitle": "夜间读数曲线",
+    "readingsHint": "约每 5 分钟一条，绿色区间为佳明个人基线（onboarding 建立中）",
+    "noReadings": "该夜无读数",
+    "latestNight": "最近一夜",
+    "noData": "该月暂无 HRV 数据",
+    "missingDays": "当月还有 {count} 天未同步，点上方按钮补拉",
+    "monthAvg": "月均 {avg} ms",
+    "noDayHrv": "该日 HRV 未同步"
   },
   "Running30dChart": {
     "distanceLabel": "距离 (km)"
