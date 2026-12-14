@@ -33,7 +33,7 @@ export function PreviewBanner() {
   return (
     <div className="flex items-center justify-center gap-2 rounded-full border border-border/60 bg-muted/50 px-4 py-1.5 text-xs text-muted-foreground">
       <IconEye className="h-3.5 w-3.5" />
-      <span>预览模式 · 展示 inrenping 账号数据 · 操作需登录</span>
+      <span>预览模式 · 展示测试账号数据 · 仅用于展示。实际使用请注册账号使用。</span>
     </div>
   );
 }

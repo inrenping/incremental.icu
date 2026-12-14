@@ -4,7 +4,7 @@
     "hello": "Keep Your Data In Sync Across All Platforms.",
     "description": "Keep Garmin (Global & China), Coros and Suunto data platforms in sync.",
     "getStarted": "Get Started on incremental.icu",
-    "previewDemo": "Preview Data",
+    "previewDemo": "Preview",
     "card1Title": "One-Click Sync",
     "card1Desc": "Pull the latest records, diff them and sync incrementally — pick any source and target across Garmin, Coros and Suunto.",
     "card2Title": "Automatic Updates",
