@@ -42,21 +42,6 @@ const CHART_COLORS = {
   weekly_avg: '#94A3B8',
 };
 
-/** 佳明 HRV 状态 → 数据点颜色（按佳明官方配色） */
-const STATUS_COLORS: Record<string, string> = {
-  PRODUCING_BETTER: '#10B981', // 平衡 - 绿
-  HIGHER: '#F59E0B', // 高于基线 - 橙
-  LOWER: '#F59E0B', // 不平衡 - 橙
-  LOW: '#EF4444', // 低 - 红
-  POOR: '#B91C1C', // 差 - 深红
-  ONBOARDING: '#94A3B8', // 建立基线中 - 灰
-};
-
-function statusColor(status: string | null): string {
-  if (!status) return CHART_COLORS.hrv_value;
-  return STATUS_COLORS[status] ?? CHART_COLORS.hrv_value;
-}
-
 /** 佳明状态枚举 → 可读文案（未收录的原样返回） */
 function statusLabel(status: string | null): string {
   if (!status) return '—';
@@ -270,43 +255,10 @@ export function HrvPanel({
                   stroke={CHART_COLORS.hrv_value}
                   strokeWidth={2}
                   connectNulls={false}
-                  dot={({ cx, cy, payload }) => {
-                    if (payload.hrv_value == null) return null;
-                    const color = statusColor(payload.status as string | null);
-                    return (
-                      <circle
-                        cx={cx}
-                        cy={cy}
-                        r={3}
-                        fill={color}
-                        stroke="none"
-                      />
-                    );
-                  }}
+                  dot={false}
                 />
               </AreaChart>
             </ChartContainer>
-          )}
-          {days.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span className="font-medium">状态：</span>
-              {[
-                { label: '平衡', color: STATUS_COLORS.PRODUCING_BETTER },
-                { label: '高于基线', color: STATUS_COLORS.HIGHER },
-                { label: '不平衡', color: STATUS_COLORS.LOWER },
-                { label: '低', color: STATUS_COLORS.LOW },
-                { label: '差', color: STATUS_COLORS.POOR },
-                { label: '建立基线中', color: STATUS_COLORS.ONBOARDING },
-              ].map((s) => (
-                <span key={s.label} className="inline-flex items-center gap-1.5">
-                  <span
-                    className="inline-block h-2.5 w-2.5 rounded-full"
-                    style={{ background: s.color }}
-                  />
-                  {s.label}
-                </span>
-              ))}
-            </div>
           )}
         </CardContent>
       </Card>
