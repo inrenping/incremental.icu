@@ -136,6 +136,7 @@
     "taskCardTitle": "任务 #{id}",
     "taskEnabled": "启用",
     "taskDisabled": "停用",
+    "autoDisabled": "连续失败 {count} 次已自动停用",
     "sourceAccount": "源账号",
     "targetAccount": "目标账号",
     "syncConfig": "同步配置",

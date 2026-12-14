@@ -18,6 +18,7 @@ import {
   IconSourceCode,
   IconHistory,
   IconTrash,
+  IconAlertTriangle,
 } from "@tabler/icons-react";
 import { TaskDialog } from "@/components/dash/task-dialog";
 import {
@@ -59,6 +60,8 @@ interface TaskItem {
   hour?: number;
   minute?: number | null;
   is_active: boolean;
+  consecutive_failures?: number;
+  last_failure_at?: string | null;
   created_at: string;
   updated_at?: string;
   items: TaskItemData[];
@@ -259,6 +262,13 @@ export default function TasksPage() {
                             )} />
                             {task.is_active ? t('taskEnabled') : t('taskDisabled')}
                           </Badge>
+                          {/* 自动停用告警：连续认证失败导致 */}
+                          {!task.is_active && (task.consecutive_failures ?? 0) > 0 && (
+                            <Badge variant="secondary" className="gap-1 border-amber-200 bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-900">
+                              <IconAlertTriangle className="h-3 w-3" />
+                              {t('autoDisabled', { count: task.consecutive_failures ?? 0 })}
+                            </Badge>
+                          )}
                         </div>
                         <div className="flex flex-col gap-2">
                           {/* 同步配置（源 -> 目标），每个任务仅一条 */}

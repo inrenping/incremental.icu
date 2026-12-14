@@ -136,6 +136,7 @@
     "taskCardTitle": "Task #{id}",
     "taskEnabled": "Enabled",
     "taskDisabled": "Disabled",
+    "autoDisabled": "Auto-disabled after {count} consecutive failures",
     "sourceAccount": "Source Account",
     "targetAccount": "Target Account",
     "syncConfig": "Sync pair",
