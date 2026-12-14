@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import {
   IconTrendingUp, IconRepeat, IconStack, IconShield, IconChartBar, IconBrandGithubFilled, IconMinusVertical, IconStarFilled,
-  IconChevronLeft, IconChevronRight, IconX, IconArrowsExchange, IconDeviceWatch, IconCircleDot, IconMountain, IconEye,
+  IconChevronLeft, IconChevronRight, IconX, IconArrowsExchange, IconDeviceWatch, IconCircleDot, IconMountain,
 } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button"
 import { useTranslations } from 'next-intl'
@@ -47,7 +47,6 @@ export default function Home() {
                   size="lg"
                   className="h-14 px-8 rounded-full shadow-lg hover:shadow-xl transition-all gap-2 text-lg font-semibold"
                 >
-                  <IconEye className="h-4 w-4" />
                   {t('previewDemo')}
                 </Button>
                 <Button
