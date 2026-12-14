@@ -456,7 +456,7 @@ const ActivityListPage = () => {
                       <div
                         className="font-medium text-foreground cursor-pointer hover:text-primary hover:underline transition-all"
                         title="查看详情"
-                        onClick={() => router.push(`/preview/dash/runfit/${act.id}`)}
+                        onClick={() => router.push(`/preview/runfit/${act.id}`)}
                       >
                         {act.activity_name}
                       </div>

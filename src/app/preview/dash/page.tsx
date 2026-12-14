@@ -239,7 +239,7 @@ function RunningStatCard({
   const progressDisplay = `${progressPercent.toFixed(2)}%`;
 
   return (
-    <Link href="/preview/dash/calendar" className="block rounded-xl border bg-card py-0 shadow-sm transition-colors hover:border-foreground/20 hover:bg-muted/30">
+    <Link href="/dash/calendar" className="block rounded-xl border bg-card py-0 shadow-sm transition-colors hover:border-foreground/20 hover:bg-muted/30">
       <Card className="gap-0 py-0 border-0 shadow-none">
         <CardHeader className="px-4 py-2">
           <div className="flex items-center justify-between">
@@ -547,7 +547,7 @@ export default function DashPage() {
           value={loading ? '—' : String(stats.connectedCount)}
           subtext={stats.platformNames}
           icon={IconInfinity}
-          href="/preview/dash/accounts"
+          href="/dash/accounts"
         />
         <StatCard
           title={t("totalSyncs")}
@@ -561,7 +561,7 @@ export default function DashPage() {
               : '—'
           }
           icon={IconRefresh}
-          href="/preview/dash/activities"
+          href="/preview/activities"
         />
       </div>
 
@@ -711,7 +711,7 @@ export default function DashPage() {
             <p className="text-base font-medium">{t("noMasterSource")}</p>
             <p className="text-sm text-muted-foreground">{t("noMasterSourceDesc")}</p>
             <Button variant="outline" size="lg" className="mt-1 h-10 rounded-full px-4 text-sm" asChild>
-              <Link href="/preview/dash/accounts">
+              <Link href="/dash/accounts">
                 <IconUserCog className="h-5 w-5" />
                 {t("platformAccountMgmt")}
               </Link>
@@ -778,25 +778,25 @@ export default function DashPage() {
             <div className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-3">
                 <Button variant="outline" size="lg" className="h-10 rounded-full px-4 text-sm" asChild>
-                  <Link href="/preview/dash/accounts">
+                  <Link href="/dash/accounts">
                     <IconUserCog className="h-5 w-5" />
                     {t("platformAccountMgmt")}
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" className="h-10 rounded-full px-4 text-sm" asChild>
-                  <Link href="/preview/dash/activities">
+                  <Link href="/preview/activities">
                     <IconListDetails className="h-5 w-5" />
                     {t("detailedDataQuery")}
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" className="h-10 rounded-full px-4 text-sm" asChild>
-                  <Link href="/preview/dash/task">
+                  <Link href="/dash/task">
                     <IconClock className="h-5 w-5" />
                     {t("taskTitle")}
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" className="h-10 rounded-full px-4 text-sm" asChild>
-                  <Link href="/preview/dash/sync-history">
+                  <Link href="/dash/sync-history">
                     <IconHistory className="h-5 w-5" />
                     {t("syncHistory")}
                   </Link>
