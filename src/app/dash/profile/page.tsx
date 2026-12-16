@@ -28,25 +28,10 @@ interface User {
   updated_at?: string;
 }
 
-interface SocialAccount {
-  id: number;
-  user_id: number;
-  provider: string;
-  provider_user_id: string;
-  created_at: string;
-}
-
-const SOCIAL_PROVIDERS = [
-  { provider: 'google', label: 'Google' },
-  { provider: 'github', label: 'Github' },
-];
-
 export default function ProfilePage() {
   const t = useTranslations('ProfilePage');
   const tc = useTranslations('Common');
   const [user, setUser] = useState<User | null>(null);
-  const [socials, setSocials] = useState<SocialAccount[]>([]);
-  const [loadingSocials, setLoadingSocials] = useState(true);
   const [yearlyTarget, setYearlyTarget] = useState<string>('');
   const [savingYearlyTarget, setSavingYearlyTarget] = useState(false);
 
@@ -95,31 +80,6 @@ export default function ProfilePage() {
 
     loadUser();
   }, []);
-
-  useEffect(() => {
-    const loadSocials = async () => {
-      try {
-        const res = await authFetch('/api/v1/user/socials', { method: 'GET' });
-        if (!res.ok) {
-          console.error('Failed to fetch social accounts:', res.status);
-          return;
-        }
-
-        const data = await res.json();
-        setSocials(data ?? []);
-      } catch (error) {
-        console.error('Error while fetching social accounts:', error);
-      } finally {
-        setLoadingSocials(false);
-      }
-    };
-
-    loadSocials();
-  }, []);
-
-  const handleConnect = (provider: string) => {
-    console.log(`Connect social account: ${provider}`);
-  };
 
   const handleDeleteAccount = async () => {
     try {
@@ -245,28 +205,6 @@ export default function ProfilePage() {
               </Button>
             </div>
           </div>
-          {SOCIAL_PROVIDERS.map((item) => {
-            const social = socials.find((entry) => entry.provider === item.provider);
-            return (
-              <div key={item.provider} className="grid items-center gap-4 border-b border-border pb-4">
-                <span className="text-sm text-muted-foreground">{item.label}</span>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-semibold">
-                    {loadingSocials
-                      ? tc('loading')
-                      : social
-                        ? t('socialConnected', { date: dayjs(social.created_at).format('YYYY-MM-DD HH:mm') })
-                        : t('socialNotConnected')}
-                  </span>
-                  {!loadingSocials && !social ? (
-                    <Button variant="outline" size="sm" onClick={() => handleConnect(item.provider)}>
-                      {t('connect')}
-                    </Button>
-                  ) : null}
-                </div>
-              </div>
-            );
-          })}
           <div className="grid items-center gap-4 border-b border-border pb-4">
             <span className="text-sm text-muted-foreground">{t('lastModified')}</span>
             <span className="font-semibold">{user?.updated_at ? dayjs(user.updated_at).format('YYYY-MM-DD HH:mm') : t('notRecorded')}</span>
