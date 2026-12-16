@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { storage } from "@/lib/storage";
 import { toast } from 'sonner';
-import { IconMenu2 } from "@tabler/icons-react";
+import { IconMenu2, IconCalendar } from "@tabler/icons-react";
 import Link from "next/link";
 import {
   DropdownMenu,
@@ -198,6 +198,9 @@ export function SiteHeader() {
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => router.push('/dash/task')} className="focus:bg-primary/50">
                   <span>{t("task")}</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => router.push('/dash/calendar-sync')} className="focus:bg-primary/50">
+                  <span>{tn("calendarSync")}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => router.push('/dash/files')} className="focus:bg-primary/50">
                   <span>{tn("fileManagement")}</span>
