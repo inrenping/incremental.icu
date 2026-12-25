@@ -80,6 +80,8 @@ interface RunningTotalData {
   yearly_count: number;
   yearly_duration: number;
   yearly_progress: string;
+  /* true = 未设置主账号，统计为 0 是占位而非真实数据 */
+  no_master?: boolean;
 }
 
 interface RunningTotalResponse {
@@ -115,6 +117,21 @@ const PR_LABEL_KEY: Record<number, string> = {
 const ALLOWED_PR_TYPES = new Set<number>([1, 2, 3, 4, 5, 6]);
 
 type LabelFn = (key: string) => string;
+
+// 同步失败时按错误特征附加可执行的修复指引（错误码 → 动作映射）
+function withRecoveryHint(message: string, t: LabelFn): string {
+  const m = message.toLowerCase();
+  if (m.includes('token') || m.includes('auth') || m.includes('授权') || m.includes('认证') || m.includes('401')) {
+    return `${message}（${t('errHintAuth')}）`;
+  }
+  if (m.includes('rate') || m.includes('limit') || m.includes('频繁') || m.includes('429')) {
+    return `${message}（${t('errHintRate')}）`;
+  }
+  if (m.includes('network') || m.includes('timeout') || m.includes('网络') || m.includes('超时')) {
+    return `${message}（${t('errHintNetwork')}）`;
+  }
+  return message;
+}
 
 function prLabel(record: PersonalRecord, t: LabelFn): string {
   const key = PR_LABEL_KEY[record.type_id];
@@ -351,6 +368,7 @@ export default function DashPage() {
   const [targetId, setTargetId] = useState<string>();
   const [runningData, setRunningData] = useState<RunningTotalData | null>(null);
   const [runningDataLoading, setRunningDataLoading] = useState(true);
+  const [noMaster, setNoMaster] = useState(false);
   const [personalRecords, setPersonalRecords] = useState<PersonalRecord[]>([]);
   const [personalRecordsLoading, setPersonalRecordsLoading] = useState(true);
 
@@ -361,6 +379,7 @@ export default function DashPage() {
         const result: RunningTotalResponse = await response.json();
         if (result.status === 'success') {
           setRunningData(result.data);
+          setNoMaster(result.data.no_master === true);
         }
       }
     } catch (error) {
@@ -486,7 +505,7 @@ export default function DashPage() {
           );
         }
       } else {
-        toast.error(result.message || t("syncFailed"));
+        toast.error(withRecoveryHint(result.message || t("syncFailed"), t));
       }
     } catch {
       toast.error(t("syncFailedTryAgain"));
@@ -494,6 +513,29 @@ export default function DashPage() {
       setIsQuickSyncing(false);
     }
   };
+
+  // 键盘快捷键：1-4 切换页签，Q 触发一键同步（输入框/选择器聚焦时不劫持按键）
+  useEffect(() => {
+    const onKeydown = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (
+        el &&
+        (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' ||
+          el.tagName === 'SELECT' || el.isContentEditable || el.closest('[data-slot="select-content"]'))
+      ) {
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key >= '1' && e.key <= '4') {
+        const tabs = ['console', 'sync', 'sleep', 'heart'] as const;
+        setActiveTab(tabs[Number(e.key) - 1]);
+      } else if (e.key === 'q' || e.key === 'Q') {
+        handleQuickSync();
+      }
+    };
+    window.addEventListener('keydown', onKeydown);
+    return () => window.removeEventListener('keydown', onKeydown);
+  }, [handleQuickSync]);
 
   return (
     <div className={cn(
@@ -507,22 +549,22 @@ export default function DashPage() {
         className="flex flex-col gap-6"
       >
         <TabsList className="grid h-11 w-full grid-cols-4 sm:h-9">
-          <TabsTrigger value="console" aria-label={t("tabConsole")} className="px-1 sm:px-2">
+          <TabsTrigger value="console" aria-label={t("tabConsole")} title={t("tabConsoleShortcut")} className="px-1 sm:px-2">
             <IconRun className="h-4 w-4" />
             <span className="text-xs sm:hidden">{t("tabConsole")}</span>
             <span className="hidden sm:inline">{t("tabConsole")}</span>
           </TabsTrigger>
-          <TabsTrigger value="sync" aria-label={t("tabSync")} className="px-1 sm:px-2">
+          <TabsTrigger value="sync" aria-label={t("tabSync")} title={t("tabSyncShortcut")} className="px-1 sm:px-2">
             <IconRefresh className="h-4 w-4" />
             <span className="text-xs sm:hidden">{t("tabSync")}</span>
             <span className="hidden sm:inline">{t("tabSync")}</span>
           </TabsTrigger>
-          <TabsTrigger value="sleep" aria-label={t("tabSleep")} className="px-1 sm:px-2">
+          <TabsTrigger value="sleep" aria-label={t("tabSleep")} title={t("tabSleepShortcut")} className="px-1 sm:px-2">
             <IconMoon className="h-4 w-4" />
             <span className="text-xs sm:hidden">{t("tabSleep")}</span>
             <span className="hidden sm:inline">{t("tabSleep")}</span>
           </TabsTrigger>
-          <TabsTrigger value="heart" aria-label={t("tabHeart")} className="px-1 sm:px-2">
+          <TabsTrigger value="heart" aria-label={t("tabHeart")} title={t("tabHeartShortcut")} className="px-1 sm:px-2">
             <IconHeart className="h-4 w-4" />
             <span className="text-xs sm:hidden">{t("tabHeart")}</span>
             <span className="hidden sm:inline">{t("tabHeart")}</span>
@@ -555,6 +597,10 @@ export default function DashPage() {
           href="/dash/activities"
         />
       </div>
+
+      {noMaster && !runningDataLoading && (
+        <NoticeBar variant="warning">{t("noMasterNotice")}</NoticeBar>
+      )}
 
       {/* Running stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -797,7 +843,8 @@ export default function DashPage() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="h-12 rounded-full px-8 text-lg shadow-sm"
+                  title={t("quickSyncShortcut")}
+                  className="h-12 rounded-xl px-8 text-lg shadow-sm"
                   onClick={handleQuickSync}
                   disabled={isQuickSyncing || !sourceId || !targetId}
                 >

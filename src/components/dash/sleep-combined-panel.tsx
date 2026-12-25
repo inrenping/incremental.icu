@@ -814,6 +814,27 @@ export function SleepCombinedPanel({ className }: { className?: string }) {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [hrvKey, setHrvKey] = useState(0);
 
+  // 键盘快捷键：←/→ 切换月份（输入框聚焦时不劫持；未来月份不可前进）
+  useEffect(() => {
+    const onKeydown = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (
+        el &&
+        (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'ArrowLeft') {
+        setMonthStr(dayjs(monthStr + '-01').subtract(1, 'month').format('YYYY-MM'));
+      } else if (e.key === 'ArrowRight' && monthStr !== dayjs().format('YYYY-MM')) {
+        setMonthStr(dayjs(monthStr + '-01').add(1, 'month').format('YYYY-MM'));
+      }
+    };
+    window.addEventListener('keydown', onKeydown);
+    return () => window.removeEventListener('keydown', onKeydown);
+  }, [monthStr]);
+
   const fetchMonth = useCallback(async (m: string) => {
     try {
       const res = await authFetch(`/api/v1/garmin/getMonthlySleep?month=${m}`);

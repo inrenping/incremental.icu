@@ -214,7 +214,16 @@
     "calendarSyncDryRunDone": "预览完成",
     "calendarSyncDone": "同步完成",
     "calendarSyncFailed": "同步失败",
-    "calendarSyncInfo": "同步内容：睡眠（含逐条小睡）+ 运动 → Google 日历。事件 ID 确定性生成，重复同步不会产生重复事件。定时任务每天 09:00 + 12:00 自动同步「昨天+今天」两天窗口。"
+    "calendarSyncInfo": "同步内容：睡眠（含逐条小睡）+ 运动 → Google 日历。事件 ID 确定性生成，重复同步不会产生重复事件。定时任务每天 09:00 + 12:00 自动同步「昨天+今天」两天窗口。",
+    "tabConsoleShortcut": "跑量（快捷键 1）",
+    "tabSyncShortcut": "同步（快捷键 2）",
+    "tabSleepShortcut": "睡眠（快捷键 3）",
+    "tabHeartShortcut": "心率（快捷键 4）",
+    "errHintAuth": "若持续失败，请到「账号管理」刷新该平台授权",
+    "errHintRate": "调用过于频繁，请稍后再试",
+    "errHintNetwork": "请检查网络后重试",
+    "quickSyncShortcut": "一键同步（快捷键 Q）",
+    "noMasterNotice": "未设置主账号，跑量统计暂不可用。请到「账号管理」将某个平台设为主账号后重试。"
   },
   "ListPage": {
     "loadingActivity": "正在加载运动数据...",
