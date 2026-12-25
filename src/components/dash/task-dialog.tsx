@@ -123,7 +123,7 @@ export function TaskDialog({ open, onOpenChange, task, apps, onSuccess, tasks = 
 
   const getAppLabel = (app: AppConfig) => {
     const name = app.source_type.toUpperCase();
-    const region = app.region === 'cn' ? 'CN' : app.region === 'gobal' ? 'Global' : app.region;
+    const region = app.region === 'cn' ? 'CN' : app.region === 'global' ? 'Global' : app.region;
     return `${name}${region ? ` (${region})` : ''} - ${app.account || `ID: ${app.id}`}`;
   };
 

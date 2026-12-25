@@ -68,7 +68,9 @@
     "loginLabel": "登录",
     "loginFail": "登录失败",
     "registerSuccess": "注册成功！",
-    "errorRegister": "注册失败"
+    "errorRegister": "注册失败",
+    "brandTitle": "incremental",
+    "brandDesc": "在一个地方同步与管理你的佳明、高驰、颂拓运动数据。"
   },
   "DashPage": {
     "quickSync": "一键同步",
@@ -404,7 +406,8 @@
   "UserSidebar": {
     "profile": "个人资料",
     "apps": "应用账号",
-    "gptCode": "GPT 授权码"
+    "gptCode": "GPT 授权码",
+    "groupLabel": "账户"
   },
   "DocPage": {
     "loading": "正在加载文档内容...",

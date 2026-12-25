@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 import { SiteHeader } from "@/components/login/site-header"
 import { SiteFooter } from "@/components/dash/site-footer"
 import { StarsCount } from "@/components/githubLink"
+import { cn } from "@/lib/utils"
 export default function Home() {
   const t = useTranslations('IndexPage')
   const td = useTranslations('DocPage')
@@ -23,21 +24,22 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
 
-        <section className="py-4 px-4 text-left bg-cover bg-center bg-no-repeat">
-          <div className="max-w-6xl mx-auto space-y-6">
-            <h1 className="text-6xl font-black tracking-tighter text-foreground flex items-center justify-start gap-4">
-              <Image src="/favicon.svg" alt="Logo" width={64} height={64} className="h-16 w-16" />
+        {/* Hero：纯文字（截图轮播紧随其后作为视觉重心） */}
+        <section className="px-4 pt-14 pb-10">
+          <div className="max-w-6xl mx-auto space-y-5">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground flex items-center justify-start gap-4">
+              <Image src="/favicon.svg" alt="Logo" width={64} height={64} className="h-14 w-14" />
               {t("title")}
             </h1>
-            <p className="text-5xl text-foreground font-black tracking-tighter">{t('hello')}</p>
-            <p className="text-lg text-muted-foreground max-w-xl">{t('description')}</p>
+            <p className="text-xl md:text-2xl font-semibold text-foreground">{t('hello')}</p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl">{t('description')}</p>
             <PlatformRow />
-            <div className="pt-8 flex flex-col items-start gap-6">
-              <div className="flex flex-wrap justify-start gap-6">
+            <div className="pt-6 flex flex-col items-start gap-4">
+              <div className="flex flex-wrap justify-start gap-3">
                 <Button
                   onClick={() => router.push('/sign-in')}
                   size="lg"
-                  className="h-14 px-8 rounded-full shadow-lg hover:shadow-xl transition-all gap-2 text-lg font-semibold"
+                  className="h-11 px-6 rounded-xl"
                 >
                   {t('getStarted')}<IconTrendingUp className="h-4 w-4" />
                 </Button>
@@ -45,7 +47,7 @@ export default function Home() {
                   onClick={() => router.push('/preview/dash')}
                   variant="outline"
                   size="lg"
-                  className="h-14 px-8 rounded-full shadow-lg hover:shadow-xl transition-all gap-2 text-lg font-semibold"
+                  className="h-11 px-6 rounded-xl"
                 >
                   {t('previewDemo')}
                 </Button>
@@ -53,7 +55,7 @@ export default function Home() {
                   onClick={() => router.push('https://github.com/inrenping/incremental.icu')}
                   variant="outline"
                   size="lg"
-                  className="h-14 px-8 rounded-full shadow-lg hover:shadow-xl transition-all gap-2 text-lg font-semibold"
+                  className="h-11 px-6 rounded-xl"
                 >
                   <IconBrandGithubFilled className="h-4 w-4" />
                   Github
@@ -63,27 +65,26 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap justify-start gap-3">
-                <Button variant="outline" size="sm" className="rounded-full h-9 px-4 text-muted-foreground hover:text-foreground"
+              <div className="flex flex-wrap justify-start gap-2">
+                <Button variant="outline" size="sm" className="rounded-xl h-9 px-4 text-muted-foreground hover:text-foreground"
                   onClick={() => router.push('/doc/intro')}>
                   {td('menuIntro')}
                 </Button>
-                <Button variant="outline" size="sm" className="rounded-full h-9 px-4 text-muted-foreground hover:text-foreground"
+                <Button variant="outline" size="sm" className="rounded-xl h-9 px-4 text-muted-foreground hover:text-foreground"
                   onClick={() => router.push('/doc/guide')}>
                   {td('menuGuide')}
                 </Button>
-                <Button variant="outline" size="sm" className="rounded-full h-9 px-4 text-muted-foreground hover:text-foreground"
+                <Button variant="outline" size="sm" className="rounded-xl h-9 px-4 text-muted-foreground hover:text-foreground"
                   onClick={() => router.push('https://github.com/users/inrenping/projects/1')}>
                   {t('devProgress')}
                 </Button>
-                <Button variant="outline" size="sm" className="rounded-full h-9 px-4 text-muted-foreground hover:text-foreground"
+                <Button variant="outline" size="sm" className="rounded-xl h-9 px-4 text-muted-foreground hover:text-foreground"
                   onClick={() => router.push('https://status.incremental.icu')}>
                   {th('siteStatus')}
                 </Button>
               </div>
             </div>
           </div>
-          <hr className="max-w-6xl mx-auto border-border/50 mt-6" />
         </section>
 
         {/* Screenshot carousel: 大图单张切换 + 灯箱 */}
@@ -95,15 +96,30 @@ export default function Home() {
 
         <hr className="max-w-6xl mx-auto border-border/50 mt-4" />
 
-        <section className="pb-10 pt-8 px-0 max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 特性：编辑式横排行（打破等高卡片网格） */}
+        <section className="pb-12 pt-10 px-4 max-w-6xl mx-auto">
+          <div className="border-t border-border">
             {[
-              { title: t("card1Title"), desc: t("card1Desc"), icon: <IconRepeat className="h-6 w-6" /> },
-              { title: t("card2Title"), desc: t("card2Desc"), icon: <IconStack className="h-6 w-6" /> },
-              { title: t("card3Title"), desc: t("card3Desc"), icon: <IconShield className="h-6 w-6" /> },
-              { title: t("card4Title"), desc: t("card4Desc"), icon: <IconChartBar className="h-6 w-6" /> },
-            ].map((feature) => (
-              <FeatureCard key={feature.title} {...feature} />
+              { title: t("card1Title"), desc: t("card1Desc"), icon: <IconRepeat className="h-5 w-5" /> },
+              { title: t("card2Title"), desc: t("card2Desc"), icon: <IconStack className="h-5 w-5" /> },
+              { title: t("card3Title"), desc: t("card3Desc"), icon: <IconShield className="h-5 w-5" /> },
+              { title: t("card4Title"), desc: t("card4Desc"), icon: <IconChartBar className="h-5 w-5" /> },
+            ].map((feature, index) => (
+              <div
+                key={feature.title}
+                className={cn(
+                  "grid grid-cols-[auto_1fr] items-start gap-4 py-5",
+                  index > 0 && "border-t border-border"
+                )}
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                  {feature.icon}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold text-foreground">{feature.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
+                </div>
+              </div>
             ))}
           </div>
         </section>
@@ -140,23 +156,6 @@ function PlatformRow() {
           {platform.label}
         </span>
       ))}
-    </div>
-  )
-}
-
-function FeatureCard({ title, desc, icon }: { title: string; desc: string; icon: React.ReactNode }) {
-  return (
-    <div className="bg-white dark:bg-black rounded-lg p-6 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-3">
-      <div className="flex items-center gap-2.5">
-        <div className="text-green-500 text-2xl shrink-0">{icon}</div>
-        <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
-          {title}
-        </h3>
-      </div>
-      {/* 描述 */}
-      <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-        {desc}
-      </p>
     </div>
   )
 }

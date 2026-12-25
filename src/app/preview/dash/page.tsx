@@ -151,7 +151,7 @@ function getPlatformAvatarClass(sourceType: string) {
 }
 
 function getPlatformDisplayName(sourceType: string, region: string) {
-  if (sourceType === 'garmin' && region === 'gobal') return 'Garmin Global';
+  if (sourceType === 'garmin' && region === 'global') return 'Garmin Global';
   if (sourceType === 'garmin' && region === 'cn') return 'Garmin CN';
   if (sourceType === 'coros') return 'COROS';
   return sourceType.toUpperCase();
