@@ -44,14 +44,6 @@ export default function Home() {
                   {t('getStarted')}<IconTrendingUp className="h-4 w-4" />
                 </Button>
                 <Button
-                  onClick={() => router.push('/preview/dash')}
-                  variant="outline"
-                  size="lg"
-                  className="h-11 px-6 rounded-xl"
-                >
-                  {t('previewDemo')}
-                </Button>
-                <Button
                   onClick={() => router.push('https://github.com/inrenping/incremental.icu')}
                   variant="outline"
                   size="lg"

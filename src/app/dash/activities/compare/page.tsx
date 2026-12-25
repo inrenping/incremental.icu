@@ -36,6 +36,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Pagination } from '@/components/dash/pagination';
+import { PushResultBox } from '@/components/dash/push-result';
 import { useTranslations } from 'next-intl';
 import { AppConfig, Activity, formatDistance } from '@/lib/activities';
 
@@ -515,11 +516,11 @@ export default function ActivityComparePage() {
                               </button>
                             </div>
                             {pushResult && (
-                              <div className={`mt-4 p-3 rounded-md text-sm font-mono whitespace-pre-wrap break-all ${pushResult.success ? 'bg-green-50 border border-green-200 text-green-800' : 'bg-red-50 border border-red-200 text-red-800'}`}>
-                                {pushResult.success ? '上传成功' : '上传失败'}
-                                <br />
-                                {JSON.stringify(pushResult.result, null, 2)}
-                              </div>
+                              <PushResultBox
+                                success={pushResult.success}
+                                result={pushResult.result}
+                                title={pushResult.success ? '上传成功' : '上传失败'}
+                              />
                             )}
                           </div>
                         )}

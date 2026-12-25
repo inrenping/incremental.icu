@@ -71,7 +71,7 @@ export function Running30dChart({
   const tr = useTranslations('Running30dChart');
   // shadcn 的 chartConfig 要求 label 是静态字符串，这里在渲染期按语言组装
   const chartConfig = {
-    distance: { label: tr('distanceLabel'), color: '#10A56C' },
+    distance: { label: tr('distanceLabel'), color: 'var(--chart-2)' },
   };
   const [points, setPoints] = useState<DailyPoint[]>([]);
   const [loading, setLoading] = useState(true);

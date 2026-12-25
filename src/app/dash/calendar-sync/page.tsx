@@ -108,7 +108,7 @@ export default function CalendarSyncPage() {
 
   const statCards = result
     ? [
-        { label: t('calendarSyncCreated'), value: result.created, color: 'text-emerald-600' },
+        { label: t('calendarSyncCreated'), value: result.created, color: 'text-emerald-700 dark:text-emerald-300' },
         { label: t('calendarSyncUpdated'), value: result.updated, color: 'text-blue-600' },
         { label: t('calendarSyncSkipped'), value: result.skipped, color: 'text-slate-500' },
         { label: t('calendarSyncDeleted'), value: result.deleted, color: 'text-red-600' },

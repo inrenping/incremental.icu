@@ -49,13 +49,11 @@ interface SyncRunItem {
 
 interface SyncRunsProps {
   limit?: number;
-  /** 内部链接前缀，默认 /dash；预览页传 /preview/dash */
-  basePath?: string;
 }
 
 // 只保留配色，标签走 SyncRuns 命名空间
 const STATUS_CLS: Record<string, string> = {
-  success: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+  success: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
   partial: "bg-amber-500/10 text-amber-600 border-amber-500/20",
   failed: "bg-red-500/10 text-red-600 border-red-500/20",
   no_diff: "bg-slate-500/10 text-slate-600 border-slate-500/20",
@@ -98,7 +96,7 @@ function formatDistance(meters: number | null): string {
     : `${Math.round(meters)} 米`;
 }
 
-export function SyncRuns({ limit = 10, basePath = "/dash" }: SyncRunsProps) {
+export function SyncRuns({ limit = 10 }: SyncRunsProps) {
   const t = useTranslations("DashPage");
   const tRuns = useTranslations("SyncRuns");
   const [runs, setRuns] = useState<SyncRun[]>([]);
@@ -174,7 +172,7 @@ export function SyncRuns({ limit = 10, basePath = "/dash" }: SyncRunsProps) {
           </div>
           <div className="flex items-center gap-3">
             <Link
-              href={`${basePath}/sync-history`}
+              href="/dash/sync-history"
               className="flex items-center gap-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {t("viewMore")}
@@ -262,7 +260,7 @@ export function SyncRuns({ limit = 10, basePath = "/dash" }: SyncRunsProps) {
                               ) : item.status === "duplicate" ? (
                                 <span className="text-[11px] text-slate-400">{tRuns("itemDuplicated")}</span>
                               ) : (
-                                <span className="text-[11px] text-emerald-600">{tRuns("itemUploaded")}</span>
+                                <span className="text-[11px] text-emerald-700 dark:text-emerald-300">{tRuns("itemUploaded")}</span>
                               )}
                             </div>
                           </div>

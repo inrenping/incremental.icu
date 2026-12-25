@@ -61,7 +61,7 @@ interface SyncRunItem {
 
 // 只保留配色，标签走 SyncHistory 命名空间
 const STATUS_CLS: Record<string, string> = {
-  success: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+  success: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
   partial: "bg-amber-500/10 text-amber-600 border-amber-500/20",
   failed: "bg-red-500/10 text-red-600 border-red-500/20",
   no_diff: "bg-slate-500/10 text-slate-600 border-slate-500/20",
@@ -112,7 +112,7 @@ function TriggerBadge({ triggerMode, taskId }: { triggerMode?: string | null; ta
     );
   }
   return (
-    <Badge variant="outline" className="shrink-0 gap-1 px-2 py-0.5 text-[11px] font-semibold bg-green-500/10 text-green-600 border-green-500/20">
+    <Badge variant="outline" className="shrink-0 gap-1 px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20">
       <IconBolt className="h-3 w-3" />
       {t("manualSync")}
     </Badge>
@@ -385,7 +385,7 @@ export default function SyncHistoryPage() {
                                     ) : item.status === "duplicate" ? (
                                       <span className="text-[11px] text-slate-400">{tHistory("itemDuplicated")}</span>
                                     ) : (
-                                      <span className="text-[11px] text-emerald-600">{tHistory("itemUploaded")}</span>
+                                      <span className="text-[11px] text-emerald-700 dark:text-emerald-300">{tHistory("itemUploaded")}</span>
                                     )}
                                   </div>
                                 </div>

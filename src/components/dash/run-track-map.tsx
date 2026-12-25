@@ -69,7 +69,7 @@ export function RunTrackMap({ track }: RunTrackMapProps) {
           type: 'line',
           source: 'run-track',
           layout: { 'line-join': 'round', 'line-cap': 'round' },
-          paint: { 'line-color': '#3b82f6', 'line-width': 4, 'line-opacity': 0.9 },
+          paint: { 'line-color': 'var(--chart-3)', 'line-width': 4, 'line-opacity': 0.9 },
         });
       }
 

@@ -53,7 +53,7 @@ function getSportColor(sportType: string): string {
   if (s.includes('cycl') || s.includes('bike') || s.includes('骑') || s.includes('ride')) return 'bg-orange-500';
   if (s.includes('swim') || s.includes('游')) return 'bg-blue-500';
   if (s.includes('walk') || s.includes('走')) return 'bg-yellow-500';
-  return 'bg-gray-400';
+  return 'bg-muted-foreground';
 }
 
 /** Get Monday of the week containing the given date */
