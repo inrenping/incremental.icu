@@ -19,8 +19,8 @@ interface HeartRatePoint {
 }
 
 const CHART_COLORS = {
-  resting_heart_rate: '#2563EB',
-  max_heart_rate: '#EF4444',
+  resting_heart_rate: 'var(--chart-3)',
+  max_heart_rate: 'var(--destructive)',
 };
 
 export function HeartRate30dChart({ className }: { className?: string }) {

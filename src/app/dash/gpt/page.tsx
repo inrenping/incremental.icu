@@ -203,7 +203,7 @@ export default function GptCodePage() {
               {code || '······'}
             </div>
             <Button variant="outline" size="icon" className="h-12 w-12 shrink-0" onClick={handleCopy} disabled={!code}>
-              {copied ? <IconCheck className="h-5 w-5 text-green-500" /> : <IconCopy className="h-5 w-5" />}
+              {copied ? <IconCheck className="h-5 w-5 text-emerald-600" /> : <IconCopy className="h-5 w-5" />}
             </Button>
           </div>
         )}
@@ -295,7 +295,7 @@ export default function GptCodePage() {
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold">{t("promptTitle")}</h3>
             <Button variant="outline" size="sm" onClick={handleCopyPrompt}>
-              {promptCopied ? <IconCheck className="mr-2 h-4 w-4 text-green-500" /> : <IconCopy className="mr-2 h-4 w-4" />}
+              {promptCopied ? <IconCheck className="mr-2 h-4 w-4 text-emerald-600" /> : <IconCopy className="mr-2 h-4 w-4" />}
               {promptCopied ? t("copied") : t("promptCopy")}
             </Button>
           </div>

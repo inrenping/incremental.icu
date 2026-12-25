@@ -127,7 +127,7 @@ export function RecentActivities({
                 </p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="text-sm font-semibold text-emerald-600">
+                <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                   {(Number(activity.distance_meters ?? 0) / 1000).toFixed(2)} km
                 </p>
                 <p className="text-xs text-muted-foreground">

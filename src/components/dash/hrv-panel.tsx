@@ -38,8 +38,8 @@ interface HrvReading {
 }
 
 const CHART_COLORS = {
-  hrv_value: '#2563EB',
-  weekly_avg: '#94A3B8',
+  hrv_value: 'var(--chart-3)',
+  weekly_avg: 'var(--muted-foreground)',
 };
 
 /** 佳明状态枚举 → 可读文案（未收录的原样返回） */
@@ -209,8 +209,8 @@ export function HrvPanel({
               <AreaChart data={chartData} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
                 <defs>
                   <linearGradient id="hrvBaseline" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={0.18} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0.18} />
+                    <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.18} />
+                    <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0.18} />
                   </linearGradient>
                 </defs>
                 {/* 个人基线 balanced 区间（佳明口径，onboarding 期为空则不画） */}
@@ -219,7 +219,7 @@ export function HrvPanel({
                     y1={Math.min(...chartData.filter((d) => d.balanced_low != null).map((d) => d.balanced_low as number))}
                     y2={Math.max(...chartData.filter((d) => d.balanced_upper != null).map((d) => d.balanced_upper as number))}
                     fill="url(#hrvBaseline)"
-                    stroke="#10B981"
+                    stroke="var(--chart-2)"
                     strokeDasharray="4 3"
                     strokeOpacity={0.5}
                   />
