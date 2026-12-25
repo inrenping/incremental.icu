@@ -40,7 +40,7 @@ export function UserSidebar({
       <SidebarContent className="mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2">
         <SidebarGroup className="pt-6">
           <SidebarGroupLabel className="font-medium text-muted-foreground">
-
+            {t('groupLabel')}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

@@ -150,7 +150,7 @@ function getPlatformAvatarClass(sourceType: string) {
 }
 
 function getPlatformDisplayName(sourceType: string, region: string) {
-  if (sourceType === 'garmin' && region === 'gobal') return 'Garmin Global';
+  if (sourceType === 'garmin' && region === 'global') return 'Garmin Global';
   if (sourceType === 'garmin' && region === 'cn') return 'Garmin CN';
   if (sourceType === 'coros') return 'COROS';
   return sourceType.toUpperCase();
@@ -509,27 +509,23 @@ export default function DashPage() {
         <TabsList className="grid h-11 w-full grid-cols-4 sm:h-9">
           <TabsTrigger value="console" aria-label={t("tabConsole")} className="px-1 sm:px-2">
             <IconRun className="h-4 w-4" />
-            <span className={cn("sm:inline", activeTab === "console" ? "inline" : "hidden")}>
-              {t("tabConsole")}
-            </span>
+            <span className="text-xs sm:hidden">{t("tabConsole")}</span>
+            <span className="hidden sm:inline">{t("tabConsole")}</span>
           </TabsTrigger>
           <TabsTrigger value="sync" aria-label={t("tabSync")} className="px-1 sm:px-2">
             <IconRefresh className="h-4 w-4" />
-            <span className={cn("sm:inline", activeTab === "sync" ? "inline" : "hidden")}>
-              {t("tabSync")}
-            </span>
+            <span className="text-xs sm:hidden">{t("tabSync")}</span>
+            <span className="hidden sm:inline">{t("tabSync")}</span>
           </TabsTrigger>
           <TabsTrigger value="sleep" aria-label={t("tabSleep")} className="px-1 sm:px-2">
             <IconMoon className="h-4 w-4" />
-            <span className={cn("sm:inline", activeTab === "sleep" ? "inline" : "hidden")}>
-              {t("tabSleep")}
-            </span>
+            <span className="text-xs sm:hidden">{t("tabSleep")}</span>
+            <span className="hidden sm:inline">{t("tabSleep")}</span>
           </TabsTrigger>
           <TabsTrigger value="heart" aria-label={t("tabHeart")} className="px-1 sm:px-2">
             <IconHeart className="h-4 w-4" />
-            <span className={cn("sm:inline", activeTab === "heart" ? "inline" : "hidden")}>
-              {t("tabHeart")}
-            </span>
+            <span className="text-xs sm:hidden">{t("tabHeart")}</span>
+            <span className="hidden sm:inline">{t("tabHeart")}</span>
           </TabsTrigger>
         </TabsList>
 
