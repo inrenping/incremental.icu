@@ -4,12 +4,8 @@
 
 <https://i.incremental.icu>
 
-[预览](https://i.incremental.icu/preview/dash)
-
 ---
 
 Cross-platform fitness data hub: consolidate Garmin, COROS, and Suunto activity records, sleep, heart rate, HRV and fitness metrics in one place — with scheduled auto-sync and cross-platform push. Both Garmin and Suunto support China and international accounts. Running data goes deep: per-kilometer splits, second-by-second heart rate and GPS tracks. AI, two ways: MCP for AI tools to query your data anytime for analysis and review; GPT scheduled tasks that generate a Daily Training Report and Daily Sleep Report from your sleep and activity data, delivered to your inbox automatically.
 
 <https://i.incremental.icu>
-
-[preview](https://i.incremental.icu/preview/dash)

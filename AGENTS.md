@@ -4,7 +4,7 @@ This file defines conventions, architecture decisions, and workflows for AI agen
 
 ## Project Overview
 
-**Incremental.icu** is a cross-platform sports data synchronization tool that bridges Garmin (CN/Global) and Coros platforms. It moves `.FIT` activity files between platforms via their official APIs, and additionally shows Garmin sleep/heart-rate data plus running statistics.
+**Incremental.icu** is a cross-platform sports data synchronization tool that bridges Garmin (CN/Global), COROS, and Suunto platforms. It moves `.FIT` activity files between platforms via their official APIs, and additionally shows Garmin sleep/heart-rate data plus running statistics.
 
 - **Repos**: frontend `incremental.icu` (this repo, [github.com/inrenping/incremental.icu](https://github.com/inrenping/incremental.icu)) · backend `incremental-serve` · MCP `incremental-mcp`
 - **Frontend stack**: Next.js 16.2 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui + Radix, Recharts, dayjs, sonner
@@ -12,7 +12,7 @@ This file defines conventions, architecture decisions, and workflows for AI agen
 - **Backend**: FastAPI (Python), SQLAlchemy, APScheduler — separate repo
 - **Database**: Neon (Serverless Postgres); activity files stored in Supabase Storage
 - **Internationalization**: next-intl (zh default, en available, `localePrefix: 'as-needed'`)
-- **Hosting**: Vercel (frontend) from `main`; backend deployed by GitHub Actions from `master`
+- **Hosting**: Vercel (frontend) from `master`; backend deployed by GitHub Actions from `master`
 - **MCP endpoint**: `https://incremental.icu/mcp` (streamable-http)
 
 ## Directory Structure
@@ -33,6 +33,7 @@ src/
       accounts/              # platform account management (incl. "master" source switch)
       activities/            # activity list (compare/, files/ subpages)
       calendar/              # weekly training calendar
+      calendar-sync/         # Google Calendar sync
       fitness/               # Garmin fitness metrics (training status, fitness age, PRs, race prediction)
       task/                  # scheduled sync tasks
       sync-history/          # sync run history
@@ -40,6 +41,7 @@ src/
       logs/ syslogs/         # operation logs / system request logs
       profile/               # profile, timezone, yearly target, social bindings
       gpt/                   # one-time OAuth code for MCP clients
+      runfit/                # single-activity running analysis (splits, HR, GPS track)
     heart/                   # standalone heart-rate page (reuses HeartRatePanel)
     doc/[slug]/              # docs page, fetches /docs/<slug>.md at runtime
   components/
@@ -50,8 +52,8 @@ src/
   hooks/                     # app-wide hooks (use-layout etc.)
   i18n/                      # next-intl routing + request config
   lib/
-    api.ts                   # clerkFetch / authFetch (Bearer Clerk JWT)
-    token-manager.ts         # getAuthToken()
+    api.ts                   # authFetch (Bearer Clerk JWT; clerkFetch is legacy alias)
+    token-manager.ts         # getToken()
     doc-menu.json            # docs sidebar menu
     activities.ts, activity-icons.tsx, storage.ts, events.ts, utils.ts
   messages/                  # en.json, zh.json
@@ -64,7 +66,7 @@ public/
 
 The frontend talks to a Python backend; keeping these business rules straight matters more than UI details.
 
-- **AppConfig / connect config**: one connected platform account (`source_type`: `garmin` | `garmin_cn` | `coros`, `region`, credentials, `total_count`, `last_synced_at`).
+- **AppConfig / connect config**: one connected platform account (`source_type`: `garmin` | `garmin_cn` | `coros` | `suunto`, `region`, credentials, `total_count`, `last_synced_at`).
 - **Master source (`master: true`)**: the single connected account that feeds the dashboard's running stats, 30-day chart and recent activities. Set via `connection-dialog.tsx`.
 - **Sync is one-way**: every sync needs an explicit source → target. `execute2` = one-click sync comparing the latest 10 activities on both sides.
 - **Scheduled task limits**: max **10 tasks per user**, exactly **1 sync config per task**, max **3 executions per day**. These constants are duplicated in `src/app/dash/task/page.tsx` and `src/components/dash/task-dialog.tsx` — change both together, and keep them aligned with the backend. Duplicate source→target configs across tasks are rejected.
@@ -89,7 +91,7 @@ The frontend talks to a Python backend; keeping these business rules straight ma
 ### State & Data Fetching
 
 - Server Components by default; `"use client"` only when interactivity requires it.
-- All backend calls must go through `clerkFetch` (`authFetch` is a legacy alias) from `@/lib/api` — it attaches the Clerk JWT on every request. Do not use bare `fetch` for `/api/v1/*`, and do not reintroduce a hand-rolled token cache (see the comment in `token-manager.ts`).
+- All backend calls must go through `authFetch` (`clerkFetch` is a legacy alias) from `@/lib/api` — it attaches the Clerk JWT on every request. Do not use bare `fetch` for `/api/v1/*`, and do not reintroduce a hand-rolled token cache (see the comment in `token-manager.ts`).
 - 401/403 surfaces a toast rather than a redirect; keep that behavior.
 - Toasts via `sonner`; date math via `dayjs`.
 
@@ -124,5 +126,5 @@ The frontend talks to a Python backend; keeping these business rules straight ma
 
 ## Branch & Release
 
-- Develop on `dev`, then merge to `main` for Vercel deployment. Backend repo uses `dev` → `master`.
+- Develop on `dev`, then merge to `master` for Vercel deployment. Backend repo uses `dev` → `master`.
 - If a database change ships with the feature: run the migration SQL first, then release the backend, then the frontend.
