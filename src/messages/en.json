@@ -214,7 +214,16 @@
     "calendarSyncDryRunDone": "Preview complete",
     "calendarSyncDone": "Sync complete",
     "calendarSyncFailed": "Sync failed",
-    "calendarSyncInfo": "Syncs sleep (including naps) + activities to Google Calendar. Event IDs are deterministic — re-syncing won't create duplicates. Scheduled tasks auto-sync a 2-day window (yesterday + today) at 09:00 and 12:00 daily."
+    "calendarSyncInfo": "Syncs sleep (including naps) + activities to Google Calendar. Event IDs are deterministic — re-syncing won't create duplicates. Scheduled tasks auto-sync a 2-day window (yesterday + today) at 09:00 and 12:00 daily.",
+    "tabConsoleShortcut": "Console (shortcut 1)",
+    "tabSyncShortcut": "Sync (shortcut 2 · Q = quick sync)",
+    "tabSleepShortcut": "Sleep (shortcut 3)",
+    "tabHeartShortcut": "Heart rate (shortcut 4)",
+    "errHintAuth": "If it keeps failing, refresh that platform's authorization in Account settings",
+    "errHintRate": "Too many calls — please retry later",
+    "errHintNetwork": "Check your network and retry",
+    "quickSyncShortcut": "Quick sync (shortcut Q)",
+    "noMasterNotice": "No primary account set — running stats unavailable. Set a platform as primary in Account settings and retry."
   },
   "ListPage": {
     "loadingActivity": "Loading activity data...",
