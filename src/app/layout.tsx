@@ -16,10 +16,24 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await getMessages();
   const title = messages.IndexPage?.title ?? "Incremental";
   const description = messages.IndexPage?.description ?? "";
+  const url = "https://i.incremental.icu";
 
   return {
     title: `${title}`,
     description,
+    openGraph: {
+      title: `${title}`,
+      description,
+      url,
+      siteName: title,
+      images: [{ url: `${url}/screenshot/dash_0.webp`, alt: `${title} dashboard` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title}`,
+      description,
+      images: [`${url}/screenshot/dash_0.webp`],
+    },
   };
 }
 const geistSans = Geist({
