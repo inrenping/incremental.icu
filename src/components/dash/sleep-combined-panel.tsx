@@ -636,9 +636,9 @@ function formatClock(iso?: string | null): string {
   return t.isValid() ? t.format('HH:mm') : '--';
 }
 
-/** 睡眠得分分色：≥80 绿 / 65–79 中性 / 55–64 琥珀 / <55 红（橙只留给「今天」，不参与分色） */
+/** 睡眠得分分色：≥80 青（主题色）/ 65–79 中性 / 55–64 琥珀 / <55 红（橙只留给「今天」，不参与分色） */
 function scoreClass(score: number): string {
-  if (score >= 80) return 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
+  if (score >= 80) return 'bg-primary/10 text-primary dark:bg-primary/20';
   if (score >= 65) return 'bg-muted text-foreground';
   if (score >= 55) return 'bg-amber-500/10 text-amber-700 dark:text-amber-300';
   return 'bg-red-500/10 text-red-700 dark:text-red-300';
