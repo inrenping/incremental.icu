@@ -20,7 +20,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <SiteHeader />
+      <SiteHeader variant="minimal" />
       <main className="flex-1">
 
         {/* Hero：品牌行 → 承诺 H1 → 描述 → 平台芯片 → 唯一主 CTA + 信任注脚 */}
