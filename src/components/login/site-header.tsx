@@ -9,7 +9,7 @@ import Image from "next/image";
 import { useLayout } from "@/hooks/use-layout";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+export function SiteHeader({ variant = "full" }: { variant?: "full" | "minimal" }) {
   const { layout } = useLayout();
   const router = useRouter();
   const t = useTranslations("IndexPage");
@@ -29,13 +29,20 @@ export function SiteHeader() {
             {t('title')}
           </button>
 
-          <div className="ml-auto flex items-center gap-2">
-            <Separator orientation="vertical" className="mx-2 h-4 w-px bg-border" />
-            <ModeIntl />
-            <ModeToggle />
-            <SiteConfig />
-            <GitHubLink />
-          </div>
+          {variant === "full" && (
+            <div className="ml-auto flex items-center gap-2">
+              <Separator orientation="vertical" className="mx-2 h-4 w-px bg-border" />
+              <ModeIntl />
+              <ModeToggle />
+              <SiteConfig />
+              <GitHubLink />
+            </div>
+          )}
+          {variant === "minimal" && (
+            <div className="ml-auto flex items-center gap-2">
+              <ModeIntl />
+            </div>
+          )}
         </div>
       </div>
     </header>

@@ -26,6 +26,24 @@ function mapStyleUrl(key: string, dark: boolean): string {
   return `https://api.maptiler.com/maps/${style}/style.json?key=${key}`;
 }
 
+/** MapLibre style spec 不认 CSS 变量：用 probe 元素把 var() 解析成浏览器计算后的 rgb() */
+function resolveCssVar(name: string): string {
+  if (typeof document === 'undefined') return '';
+  const probe = document.createElement('span');
+  probe.style.color = `var(${name})`;
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
+  const color = getComputedStyle(probe).color;
+  probe.remove();
+  return color;
+}
+
+/** chart-3 token 的兜底色（probe 失败时用）：浅色蓝 / 深色金 */
+const TRACK_COLOR_FALLBACK: Record<'light' | 'dark', string> = {
+  light: '#3f5285',
+  dark: '#d9a64c',
+};
+
 /** MapLibre + MapTiler：绘制 WGS84 [lat, lon] 轨迹 */
 export function RunTrackMap({ track }: RunTrackMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -69,7 +87,11 @@ export function RunTrackMap({ track }: RunTrackMapProps) {
           type: 'line',
           source: 'run-track',
           layout: { 'line-join': 'round', 'line-cap': 'round' },
-          paint: { 'line-color': 'var(--chart-3)', 'line-width': 4, 'line-opacity': 0.9 },
+          paint: {
+            'line-color': resolveCssVar('--chart-3') || TRACK_COLOR_FALLBACK[dark ? 'dark' : 'light'],
+            'line-width': 4,
+            'line-opacity': 0.9,
+          },
         });
       }
 

@@ -4,6 +4,7 @@
     "headline": "Keep Garmin, Coros & Suunto data in sync",
     "description": "Your watch records sync themselves to one dashboard — via official platform APIs, free and open source.",
     "getStarted": "Get Started",
+    "whyTitle": "Why incremental",
     "trustNote": "Open source & auditable · Your platform credentials are encrypted at rest",
     "card1Title": "One-Click Sync",
     "card1Desc": "Pull the latest records, diff them and sync incrementally — pick any source and target across Garmin, Coros and Suunto.",
