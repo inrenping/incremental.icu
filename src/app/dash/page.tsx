@@ -162,7 +162,7 @@ function getPlatformInitials(sourceType: string) {
 }
 
 function getPlatformAvatarClass(sourceType: string) {
-  if (sourceType === 'coros') return 'bg-emerald-600 text-white';
+  if (sourceType === 'coros') return 'bg-primary text-white';
   return 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900';
 }
 
@@ -267,7 +267,7 @@ function RunningStatCard({
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">{ts('distance')}</span>
             <span className="text-lg font-semibold">
-              <span className="text-emerald-600">{data.total}</span> / {data.target} {tc('unitKm')}
+              <span className="text-primary">{data.total}</span> / {data.target} {tc('unitKm')}
             </span>
           </div>
           <div className="flex items-center justify-between">
@@ -279,9 +279,9 @@ function RunningStatCard({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">{ts('goalProgress')}</span>
-              <span className="text-emerald-600">{completionDisplay}</span>
+              <span className="text-primary">{completionDisplay}</span>
             </div>
-            <Progress value={completionPercent} className="h-2" indicatorClassName="bg-emerald-600" />
+            <Progress value={completionPercent} className="h-2" indicatorClassName="bg-primary" />
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between text-sm">
@@ -318,7 +318,7 @@ function StatCard({
         <p className="text-sm text-muted-foreground">{title}</p>
         <Icon className="h-4 w-4 text-muted-foreground" />
       </div>
-      <p className="mt-3 text-3xl font-semibold tracking-tight text-emerald-600">{value}</p>
+      <p className="mt-3 text-3xl font-semibold tracking-tight text-primary">{value}</p>
       <p className="mt-1 text-sm text-muted-foreground">{subtext}</p>
     </Link>
   );
@@ -330,7 +330,7 @@ function SecurityNotice() {
     <Card className="h-full gap-0 py-0 shadow-sm">
       <CardHeader className="border-b px-5 py-4">
         <div className="flex items-center gap-2">
-          <IconShieldCheck className="h-4 w-4 text-emerald-600" />
+          <IconShieldCheck className="h-4 w-4 text-primary" />
           <CardTitle className="text-base">{t("dataSecurity")}</CardTitle>
         </div>
       </CardHeader>
@@ -744,7 +744,7 @@ export default function DashPage() {
       ) : (
         <Card className="gap-0 py-0 shadow-sm">
           <CardContent className="flex flex-col items-center gap-3 px-5 py-12 text-center">
-            <IconActivity className="h-10 w-10 text-emerald-600" />
+            <IconActivity className="h-10 w-10 text-primary" />
             <p className="text-base font-medium">{t("noMasterSource")}</p>
             <p className="text-sm text-muted-foreground">{t("noMasterSourceDesc")}</p>
             <Button variant="outline" size="lg" className="mt-1 h-10 rounded-full px-4 text-sm" asChild>
