@@ -81,7 +81,7 @@ interface MetricsPayload {
 
 // 只保留配色，标签走 FitnessPage 命名空间
 const STATUS_CLS: Record<string, string> = {
-  PRODUCTIVE: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20",
+  PRODUCTIVE: "bg-primary/10 text-primary border-primary/20",
   MAINTAINING: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
   PEAKING: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
   OVERREACHING: 'bg-amber-500/10 text-amber-600 border-amber-500/20',

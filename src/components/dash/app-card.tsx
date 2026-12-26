@@ -52,12 +52,12 @@ export function AppCard({ app, onConnect, onRefresh }: AppCardProps) {
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-2">
             <CardTitle className="text-lg">{app.source_type}</CardTitle>
-            <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 gap-1 border-emerald-200">
+            <Badge variant="secondary" className="bg-primary/10 text-primary dark:bg-primary/20 gap-1 border-primary/20">
               <IconCircleCheckFilled className="h-3 w-3" />
               {t("connected")}
             </Badge>
             {app.master && (
-              <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 gap-1 border-emerald-200">
+            <Badge variant="secondary" className="bg-primary/10 text-primary dark:bg-primary/20 gap-1 border-primary/20">
                 <IconCircleCheckFilled className="h-3 w-3" />
                 {tCard("masterSource")}
               </Badge>

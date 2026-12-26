@@ -252,13 +252,13 @@ export default function TasksPage() {
                             className={cn(
                               "gap-1",
                               task.is_active
-                                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border-emerald-200"
+                                ? "bg-primary/10 text-primary dark:bg-primary/20 border-primary/20"
                                 : "bg-muted text-muted-foreground border-border"
                             )}
                           >
                             <span className={cn(
                               "h-1.5 w-1.5 rounded-full",
-                              task.is_active ? "bg-emerald-500" : "bg-muted-foreground"
+                              task.is_active ? "bg-primary" : "bg-muted-foreground"
                             )} />
                             {task.is_active ? t('taskEnabled') : t('taskDisabled')}
                           </Badge>

@@ -49,7 +49,7 @@ const WEEKDAY_KEYS = [
 
 function getSportColor(sportType: string): string {
   const s = sportType.toLowerCase();
-  if (s.includes('run') || s.includes('跑')) return 'bg-green-500';
+  if (s.includes('run') || s.includes('跑')) return 'bg-primary';
   if (s.includes('cycl') || s.includes('bike') || s.includes('骑') || s.includes('ride')) return 'bg-orange-500';
   if (s.includes('swim') || s.includes('游')) return 'bg-blue-500';
   if (s.includes('walk') || s.includes('走')) return 'bg-yellow-500';
@@ -394,7 +394,7 @@ export default function MainFeedPage() {
                                       <p className="text-xs text-muted-foreground">
                                         {dayjs(act.start_time_local).format('YYYY/MM/DD HH:mm')}
                                       </p>
-                                      <p className="mt-0.5 text-sm font-semibold text-emerald-600">
+                                      <p className="mt-0.5 text-sm font-semibold text-primary">
                                         {act.location ? `${act.location} ` : ''}{act.activity_name}
                                       </p>
                                       <div className="mt-2 space-y-1 text-xs">
