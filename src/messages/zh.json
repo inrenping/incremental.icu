@@ -1,17 +1,18 @@
 {
   "IndexPage": {
     "title": "incremental.icu",
-    "hello": "保持你各个平台的数据同步",
-    "description": "incremental.icu 是一个专注于跨平台同步运动数据的网页应用。它是完全免费开源的，通过各平台官方开放的接口实现跨平台的数据同步，目前已经支持佳明、高驰和颂拓三个品牌。",
+    "headline": "让佳明、高驰、颂拓的数据，始终保持同步",
+    "description": "跑完步打开手机，佳明、高驰、颂拓的记录自动差量同步到一处看板——走各平台官方开放接口，完全免费开源。",
     "getStarted": "开始使用",
+    "trustNote": "开源可审计 · 服务端加密存储你的平台凭证",
     "card1Title": "一键同步",
     "card1Desc": "一键拉取最新数据比对后差量同步，佳明、高驰、颂拓之间任意指定源平台与目标平台。",
     "card2Title": "定时任务",
-    "card2Desc": "自动更新记录，你偷懒的时候程序也还在跑。",
+    "card2Desc": "你睡觉偷懒的时候，同步任务照常在跑。",
     "card3Title": "免费使用",
-    "card3Desc": "反正试试也不花钱。",
+    "card3Desc": "没有订阅、没有内购，代码开源，每一行都可以自己审计。",
     "card4Title": "开源透明",
-    "card4Desc": "欢迎提交 PR 或者 issue 来完善这个项目。",
+    "card4Desc": "欢迎提交 PR 或者 issue，一起把它做得更好。",
     "supportPlatform": "支持平台",
     "garmin": "佳明",
     "garminCn": "佳明中国版",
@@ -27,8 +28,7 @@
     "logout": "登出",
     "quickStart": "快速开始",
     "siteStatus": "网站状态",
-    "parseUserError": "解析用户信息失败:",
-    "devProgress": "开发进度"
+    "parseUserError": "解析用户信息失败:"
   },
   "LoginPage": {
     "login": "登录",

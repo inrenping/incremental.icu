@@ -1,17 +1,18 @@
 {
   "IndexPage": {
     "title": "incremental.icu",
-    "hello": "Keep Your Data In Sync Across All Platforms.",
-    "description": "Keep Garmin (Global & China), Coros and Suunto data platforms in sync.",
-    "getStarted": "Get Started on incremental.icu",
+    "headline": "Keep Garmin, Coros & Suunto data in sync",
+    "description": "Your watch records sync themselves to one dashboard — via official platform APIs, free and open source.",
+    "getStarted": "Get Started",
+    "trustNote": "Open source & auditable · Your platform credentials are encrypted at rest",
     "card1Title": "One-Click Sync",
     "card1Desc": "Pull the latest records, diff them and sync incrementally — pick any source and target across Garmin, Coros and Suunto.",
     "card2Title": "Automatic Updates",
-    "card2Desc": "Your records stay fresh, even when you take a break.",
+    "card2Desc": "Sync jobs keep running while you sleep.",
     "card3Title": "Free",
-    "card3Desc": "No cost, try it for free! You might even get lucky.",
+    "card3Desc": "No subscriptions, no in-app purchases — the code is open for your inspection.",
     "card4Title": "Open Source",
-    "card4Desc": "Please give me a ⭐, pretty please!",
+    "card4Desc": "PRs and issues welcome — help us make it better.",
     "supportPlatform": "Supported Platforms",
     "garmin": "Garmin",
     "garminCn": "Garmin CN",
@@ -23,12 +24,11 @@
     "logout": "Logout",
     "quickStart": "Quick Start",
     "siteStatus": "Site Status",
-    "parseUserError": "Failed to parse user info:",
     "dash": "Dashboard",
     "accounts": "Accounts",
     "gptCode": "GPT Auth Code",
     "logs": "Logs",
-    "devProgress": "Roadmap"
+    "parseUserError": "Failed to parse user info:"
   },
   "LoginPage": {
     "login": "login",

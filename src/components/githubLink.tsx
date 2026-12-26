@@ -2,7 +2,7 @@
 
 import { Suspense, useState, useEffect } from 'react';
 import Link from "next/link"
-import { IconBrandGithubFilled } from "@tabler/icons-react";
+import { IconBrandGithubFilled, IconStarFilled } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -49,7 +49,7 @@ export function StarsCount() {
 
   return (
     <span className="w-fit text-xs text-muted-foreground tabular-nums">
-      {stars}
+      {stars ?? <IconStarFilled className="h-3.5 w-3.5 text-warning" aria-label="GitHub stars" />}
     </span>
   );
 }

@@ -16,7 +16,7 @@ export function SiteFooter() {
         "px-6 transition-all duration-300 mx-auto",
         layout === "fixed" ? "max-w-7xl" : "max-w-none w-full"
       )}>
-        <div className="flex h-(--header-height) items-center justify-center gap-x-4 text-sm text-zinc-400 dark:text-zinc-500 tracking-wide">
+        <div className="flex h-(--header-height) items-center justify-center gap-x-4 text-sm text-muted-foreground tracking-wide">
           <span>{t("copyright")}</span>
           <IconSlash className="h-3 w-3 opacity-40" />
           <div className="flex items-center gap-1">

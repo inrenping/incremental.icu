@@ -21,9 +21,13 @@ export function SiteHeader() {
       )}>
         <div className="flex h-(--header-height) gap-3 items-center **:data-[slot=separator]:h-4!">
           <Image src="/favicon.svg" alt="Logo" width={24} height={24} className="h-6 w-6" />
-          <h1 className="text-base font-medium cursor-pointer" onClick={() => router.push('/')}>
+          <button
+            type="button"
+            onClick={() => router.push('/')}
+            className="rounded-none text-left text-base font-medium cursor-pointer"
+          >
             {t('title')}
-          </h1>
+          </button>
 
           <div className="ml-auto flex items-center gap-2">
             <Separator orientation="vertical" className="mx-2 h-4 w-px bg-border" />
