@@ -57,9 +57,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 特性：区块标题 + 编辑式横排行（打破等高卡片网格） */}
+        {/* 特性：编辑式横排行（打破等高卡片网格） */}
         <section className="pb-12 pt-10 px-4 max-w-6xl mx-auto">
-          <h2 className="pb-4 text-xl font-semibold text-foreground">{t('whyTitle')}</h2>
           <div className="border-t border-border">
             {[
               { title: t("card1Title"), desc: t("card1Desc"), icon: <IconRepeat className="h-5 w-5" /> },
