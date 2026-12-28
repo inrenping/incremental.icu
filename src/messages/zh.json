@@ -1,8 +1,8 @@
 {
   "IndexPage": {
     "title": "incremental.icu",
-    "headline": "让佳明、高驰、颂拓的数据，始终保持同步",
-    "description": "跑完步打开手机，佳明、高驰、颂拓的记录自动差量同步到一处看板——走各平台官方开放接口，完全免费开源。",
+    "headline": "佳明、高驰、颂拓，数据自动同步",
+    "description": "跑完步打开手机，三个平台的记录自动同步到一处看板。走官方接口，免费开源。",
     "getStarted": "开始使用",
     "trustNote": "开源可审计 · 服务端加密存储你的平台凭证",
     "card1Title": "一键同步",
