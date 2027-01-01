@@ -26,7 +26,23 @@ function mapStyleUrl(key: string, dark: boolean): string {
   return `https://api.maptiler.com/maps/${style}/style.json?key=${key}`;
 }
 
-/** MapLibre style spec 不认 CSS 变量：用 probe 元素把 var() 解析成浏览器计算后的 rgb() */
+/** 把浏览器计算后的任意颜色（lab/oklch/display-p3 等）归一化成 rgb()/rgba() 字符串 */
+function normalizeColor(color: string): string {
+  if (typeof document === 'undefined') return '';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return '';
+  ctx.fillStyle = '#000';
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+  if (a === 255) return `rgb(${r}, ${g}, ${b})`;
+  return `rgba(${r}, ${g}, ${b}, ${(a / 255).toFixed(3)})`;
+}
+
+/** MapLibre style spec 不认 CSS 变量和 lab()/oklch()：用 probe 取计算色，再用 canvas 归一化成 rgb() */
 function resolveCssVar(name: string): string {
   if (typeof document === 'undefined') return '';
   const probe = document.createElement('span');
@@ -35,7 +51,7 @@ function resolveCssVar(name: string): string {
   document.body.appendChild(probe);
   const color = getComputedStyle(probe).color;
   probe.remove();
-  return color;
+  return normalizeColor(color) || color;
 }
 
 /** chart-3 token 的兜底色（probe 失败时用）：浅色蓝 / 深色金 */
